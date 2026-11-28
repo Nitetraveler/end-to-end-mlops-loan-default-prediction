@@ -1,0 +1,18 @@
+========== DOWNLOAD KUBECTL 1.30.4 ==========
+/tmp/loan-kubectl: OK
+
+========== INSTALL K3D 5.7.4 ==========
+Preparing to install k3d into /usr/local/bin
+k3d installed into /usr/local/bin/k3d
+Run 'k3d --help' to see what you can do with it.
+
+========== VERIFY KUBERNETES TOOLS ==========
+Client Version: v1.30.4
+Kustomize Version: v5.0.4-0.20230601165947-6ce0bf390ce3
+k3d version v5.7.4
+k3s version v1.30.4-k3s1 (default)
+
+========== VERIFY DOCKER ==========
+Hello from Docker!
+
+========== STEP 1.4B PASSED ==========

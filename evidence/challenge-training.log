@@ -1,0 +1,136 @@
+========== CREATE PYTORCH CHALLENGER ==========
+========== VERIFY SCRIPT SYNTAX ==========
+========== VERIFY DATA INTEGRITY ==========
+data/raw/loans.csv: OK
+========== VERIFY MLFLOW ==========
+OK
+========== TRAIN 30 EPOCHS ==========
+Training rows: 4000
+Test rows: 1000
+Input features: 9
+Champion ROC AUC: 0.7427812811151677
+Promotion target: 0.7477812811151677
+Epoch 01/30 loss=0.661527
+Epoch 02/30 loss=0.630777
+Epoch 03/30 loss=0.605307
+Epoch 04/30 loss=0.584367
+Epoch 05/30 loss=0.573314
+Epoch 06/30 loss=0.569700
+Epoch 07/30 loss=0.568388
+Epoch 08/30 loss=0.567392
+Epoch 09/30 loss=0.566939
+Epoch 10/30 loss=0.566678
+Epoch 11/30 loss=0.565993
+Epoch 12/30 loss=0.565246
+Epoch 13/30 loss=0.565145
+Epoch 14/30 loss=0.564555
+Epoch 15/30 loss=0.564240
+Epoch 16/30 loss=0.564050
+Epoch 17/30 loss=0.563712
+Epoch 18/30 loss=0.563176
+Epoch 19/30 loss=0.562841
+Epoch 20/30 loss=0.562744
+Epoch 21/30 loss=0.562784
+Epoch 22/30 loss=0.562330
+Epoch 23/30 loss=0.561964
+Epoch 24/30 loss=0.562236
+Epoch 25/30 loss=0.561547
+Epoch 26/30 loss=0.561039
+Epoch 27/30 loss=0.560479
+Epoch 28/30 loss=0.560103
+Epoch 29/30 loss=0.559881
+Epoch 30/30 loss=0.560245
+2026/11/28 14:07:34 WARNING mlflow.utils.requirements_utils: Found torch version (2.4.1+cpu) contains a local version label (+cpu). MLflow logged a pip requirement for this package as 'torch==2.4.1' without the local version label to make it installable from PyPI. To specify pip requirements containing local version labels, please use `conda_env` or `pip_requirements`.
+2026/11/28 14:07:40 WARNING mlflow.utils.requirements_utils: Found torch version (2.4.1+cpu) contains a local version label (+cpu). MLflow logged a pip requirement for this package as 'torch==2.4.1' without the local version label to make it installable from PyPI. To specify pip requirements containing local version labels, please use `conda_env` or `pip_requirements`.
+2026/11/28 14:07:40 WARNING mlflow.models.model: Model logged without a signature and input example. Please set `input_example` parameter when logging the model to auto infer the model signature.
+2026/11/28 14:07:41 INFO mlflow.tracking._tracking_service.client: 🏃 View run torch_mlp at: http://127.0.0.1:5000/#/experiments/1/runs/69e7272fba8043998ce956bbd7fe61f3.
+2026/11/28 14:07:41 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/1.
+Registered model 'loan-default-classifier' already exists. Creating a new version of this model...
+2026/11/28 14:07:42 INFO mlflow.store.model_registry.abstract_store: Waiting up to 300 seconds for model version to finish creation. Model name: loan-default-classifier, version 2
+Created version '2' of model 'loan-default-classifier'.
+{
+  "run_id": "69e7272fba8043998ce956bbd7fe61f3",
+  "previous_champion_version": "1",
+  "previous_champion_auc": 0.7427812811151677,
+  "challenger_version": "2",
+  "challenger_auc": 0.7467374709591769,
+  "auc_improvement": 0.003956189844009139,
+  "promotion_margin": 0.005,
+  "promoted": false,
+  "decision": "EXISTING CHAMPION KEPT",
+  "train_rows": 4000,
+  "test_rows": 1000,
+  "epochs": 30
+}
+DECISION: EXISTING CHAMPION KEPT
+========== VERIFY TRAINING RESULTS ==========
+true
+========== VERIFY TRAINING HISTORY ==========
+true
+========== VERIFY CHALLENGER REGISTRATION ==========
+{
+  "model_version": {
+    "name": "loan-default-classifier",
+    "version": "2",
+    "creation_timestamp": 1795874862181,
+    "last_updated_timestamp": 1795874862181,
+    "current_stage": "None",
+    "description": "",
+    "source": "mlflow-artifacts:/1/69e7272fba8043998ce956bbd7fe61f3/artifacts/model",
+    "run_id": "69e7272fba8043998ce956bbd7fe61f3",
+    "status": "READY",
+    "tags": [
+      {
+        "key": "validation_status",
+        "value": "challenger"
+      }
+    ],
+    "run_link": "",
+    "aliases": [
+      "challenger"
+    ]
+  }
+}
+========== VERIFY CHAMPION REGISTRATION ==========
+{
+  "model_version": {
+    "name": "loan-default-classifier",
+    "version": "1",
+    "creation_timestamp": 1795871961247,
+    "last_updated_timestamp": 1795871961314,
+    "current_stage": "None",
+    "description": "Auto-promoted: roc_auc=0.7428",
+    "source": "mlflow-artifacts:/1/de0389f7c505415382c5f726827f5376/artifacts/model",
+    "run_id": "de0389f7c505415382c5f726827f5376",
+    "status": "READY",
+    "tags": [
+      {
+        "key": "validation_status",
+        "value": "approved"
+      }
+    ],
+    "run_link": "",
+    "aliases": [
+      "champion"
+    ]
+  }
+}
+========== VERIFY REGISTRY DECISION ==========
+PASS: Challenger registration
+PASS: Champion alias matches promotion decision
+Decision: EXISTING CHAMPION KEPT
+========== VERIFY EXISTING KUBERNETES ==========
+NAME       READY   UP-TO-DATE   AVAILABLE   AGE
+loan-api   3/3     3            3           29m
+{
+  "status": "ok",
+  "model_version": "1",
+  "app_version": "1.1.0"
+}
+========== SYSTEM RESOURCES ==========
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       2.1Gi       690Mi        14Mi       1.3Gi       1.7Gi
+Swap:          4.0Gi       1.7Gi       2.3Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1   29G   19G  9.8G  66% /
+========== CHALLENGER TRAINING AND REGISTRATION PASSED ==========

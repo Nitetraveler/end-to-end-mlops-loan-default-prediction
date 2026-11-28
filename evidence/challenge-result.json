@@ -1,0 +1,14 @@
+{
+  "run_id": "69e7272fba8043998ce956bbd7fe61f3",
+  "previous_champion_version": "1",
+  "previous_champion_auc": 0.7427812811151677,
+  "challenger_version": "2",
+  "challenger_auc": 0.7467374709591769,
+  "auc_improvement": 0.003956189844009139,
+  "promotion_margin": 0.005,
+  "promoted": false,
+  "decision": "EXISTING CHAMPION KEPT",
+  "train_rows": 4000,
+  "test_rows": 1000,
+  "epochs": 30
+}

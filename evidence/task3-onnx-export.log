@@ -1,0 +1,7 @@
+Downloading artifacts:   0%|          | 0/7 [00:00<?, ?it/s]Downloading artifacts:  14%|█▍        | 1/7 [00:00<00:00, 9776.93it/s]Downloading artifacts:  29%|██▊       | 2/7 [00:00<00:00, 85.50it/s]  Downloading artifacts:  43%|████▎     | 3/7 [00:00<00:00, 108.99it/s]Downloading artifacts:  57%|█████▋    | 4/7 [00:00<00:00, 94.25it/s] Downloading artifacts:  71%|███████▏  | 5/7 [00:00<00:00, 106.99it/s]Downloading artifacts:  86%|████████▌ | 6/7 [00:00<00:00, 78.85it/s] Downloading artifacts: 100%|██████████| 7/7 [00:00<00:00, 90.14it/s]Downloading artifacts: 100%|██████████| 7/7 [00:00<00:00, 89.85it/s]
+onnx outputs: ['label', 'probabilities']
+max |sklearn - onnx| = 1.51e-07
+20 x 1000 rows: sklearn=87 ms  onnxruntime=7 ms
+2026/11/28 13:20:33 INFO mlflow.tracking._tracking_service.client: 🏃 View run logreg at: http://127.0.0.1:5000/#/experiments/1/runs/de0389f7c505415382c5f726827f5376.
+2026/11/28 13:20:33 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/1.
+PARITY OK - logged to run de0389f7

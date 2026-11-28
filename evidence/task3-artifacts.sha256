@@ -1,0 +1,3 @@
+cda2b03b58a65d8ba4b71602a778265b505029d5cf49b34df6b532cd320f8287  app/model/model.joblib
+b19a4e70dd863aa3bc22ee832bf3791b3bcb2d42f5ed9c65e99bfb1e72e551c8  app/model/metadata.json
+b3f41f8c1b3922df1a3e1380400746066279ba049b7548cd3247b28981e1bf9e  artifacts/loan_logreg.onnx

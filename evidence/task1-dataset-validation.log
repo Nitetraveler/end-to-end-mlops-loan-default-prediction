@@ -1,0 +1,28 @@
+PASS: Dataset shape: (5000, 8)
+PASS: Correct feature schema
+PASS: No missing values
+PASS: Binary target
+
+========== TARGET DISTRIBUTION ==========
+default
+0    3277
+1    1723
+Name: count, dtype: int64
+
+Actual default rate: 34.4600%
+PASS: Default rate within expected range
+
+========== NUMERICAL SUMMARY ==========
+           age     income  loan_amount  credit_score  employment_years  num_open_accounts  default
+count  5000.00    5000.00      5000.00       5000.00           5000.00            5000.00  5000.00
+mean     44.94   53426.58     17587.62        677.74              5.97               4.00     0.34
+std      14.18   22374.07     11774.79         60.01              5.95               2.01     0.48
+min      21.00    8470.58       563.39        468.00              0.00               0.00     0.00
+25%      33.00   37598.26      8779.52        638.00              1.80               3.00     0.00
+50%      45.00   48979.95     15356.76        677.00              4.10               4.00     0.00
+75%      57.00   64521.61     23599.43        718.00              8.10               5.00     1.00
+max      69.00  195168.50     87393.48        850.00             40.00              13.00     1.00
+
+========== DATASET VALIDATION PASSED ==========
+d277dbbbe5e84ed2ef059de059a4bce1  data/raw/loans.csv
+948e09629f1aab79c1e62ab9dd8e6fd8ce6e9ba31f5ac1f0ba6752f11b4b017d  data/raw/loans.csv

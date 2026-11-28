@@ -1,0 +1,36 @@
+========== RUN ALL OFFICIAL TESTS ==========
+.........                                                                [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.10/site-packages/starlette/testclient.py:40
+  /home/ubuntu/loan-mlops/.venv/lib/python3.10/site-packages/starlette/testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+.venv/lib/python3.10/site-packages/pydantic/_internal/_fields.py:132
+  /home/ubuntu/loan-mlops/.venv/lib/python3.10/site-packages/pydantic/_internal/_fields.py:132: UserWarning: Field "model_version" in PredictionResponse has conflict with protected namespace "model_".
+  
+  You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+9 passed, 2 warnings in 2.02s
+========== VERIFY DEVELOPMENT SERVER STOPPED ==========
+PASS: Development server stopped
+========== VERIFY MODEL ARTIFACT INTEGRITY ==========
+app/model/model.joblib: OK
+app/model/metadata.json: OK
+artifacts/loan_logreg.onnx: OK
+========== VERIFY MLFLOW STILL RUNNING ==========
+OK
+========== COMMIT FASTAPI IMPLEMENTATION ==========
+[main 6646564] FastAPI inference service with tests
+ 4 files changed, 149 insertions(+)
+ create mode 100644 app/__init__.py
+ create mode 100644 app/main.py
+ create mode 100644 sample.json
+ create mode 100644 tests/test_api.py
+========== VERIFY GIT HISTORY ==========
+6646564 FastAPI inference service with tests
+b772e3f Registry promotion, joblib export and ONNX conversion
+bc0afa2 Add MLflow training script
+7fe8dab Initialise MLOps project and version loan dataset with DVC
+========== TASK 4 ALL CHECKS PASSED ==========

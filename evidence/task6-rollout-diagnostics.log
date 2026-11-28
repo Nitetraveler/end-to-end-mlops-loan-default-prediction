@@ -1,0 +1,268 @@
+========== CURRENT DEPLOYMENT ==========
+NAME       READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES           SELECTOR
+loan-api   3/3     1            3           10m   api          loan-api:9.9.9   app=loan-api
+========== CURRENT IMAGE ==========
+loan-api:9.9.9
+========== POD STATUS ==========
+NAME                        READY   STATUS             RESTARTS   AGE     IP           NODE                 NOMINATED NODE   READINESS GATES
+loan-api-664b8599dd-5nftk   1/1     Running            0          9m2s    10.42.0.12   k3d-mlops-server-0   <none>           <none>
+loan-api-664b8599dd-8ls7w   1/1     Running            0          7m34s   10.42.0.14   k3d-mlops-server-0   <none>           <none>
+loan-api-664b8599dd-lwqmp   1/1     Running            0          9m13s   10.42.0.11   k3d-mlops-server-0   <none>           <none>
+loan-api-84454b865b-gbcs5   0/1     ImagePullBackOff   0          8m45s   10.42.0.13   k3d-mlops-server-0   <none>           <none>
+========== REPLICA SETS ==========
+NAME                  DESIRED   CURRENT   READY   AGE     CONTAINERS   IMAGES           SELECTOR
+loan-api-664b8599dd   3         3         3       9m13s   api          loan-api:1.0.0   app=loan-api,pod-template-hash=664b8599dd
+loan-api-6bf796fd6b   0         0         0       10m     api          loan-api:1.0.0   app=loan-api,pod-template-hash=6bf796fd6b
+loan-api-84454b865b   1         1         0       8m45s   api          loan-api:9.9.9   app=loan-api,pod-template-hash=84454b865b
+========== ROLLOUT HISTORY ==========
+deployment.apps/loan-api 
+REVISION  CHANGE-CAUSE
+1         initial release 1.0.0
+2         initial release 1.0.0
+3         bad release 9.9.9
+
+========== DEPLOYMENT CONDITIONS ==========
+{
+  "availableReplicas": 3,
+  "conditions": [
+    {
+      "lastTransitionTime": "2026-11-28T13:41:00Z",
+      "lastUpdateTime": "2026-11-28T13:41:00Z",
+      "message": "Deployment has minimum availability.",
+      "reason": "MinimumReplicasAvailable",
+      "status": "True",
+      "type": "Available"
+    },
+    {
+      "lastTransitionTime": "2026-11-28T13:37:51Z",
+      "lastUpdateTime": "2026-11-28T13:41:00Z",
+      "message": "ReplicaSet \"loan-api-84454b865b\" is progressing.",
+      "reason": "ReplicaSetUpdated",
+      "status": "True",
+      "type": "Progressing"
+    }
+  ],
+  "observedGeneration": 6,
+  "readyReplicas": 3,
+  "replicas": 4,
+  "unavailableReplicas": 1,
+  "updatedReplicas": 1
+}
+========== POD FAILURE REASONS ==========
+{
+  "pod": "loan-api-664b8599dd-5nftk",
+  "phase": "Running",
+  "image": "loan-api:1.0.0",
+  "conditions": [],
+  "containers": [
+    {
+      "containerID": "containerd://5cf5d2e83bd77ff7def1b7ea35e4b7ff696ecdc2888532d66a9866fe4e81ed39",
+      "image": "docker.io/library/loan-api:1.0.0",
+      "imageID": "sha256:4462777cbea6b1764adceb60e945113957cf1f3283ff9e902e65110fa15e6756",
+      "lastState": {},
+      "name": "api",
+      "ready": true,
+      "restartCount": 0,
+      "started": true,
+      "state": {
+        "running": {
+          "startedAt": "2026-11-28T13:39:21Z"
+        }
+      }
+    }
+  ]
+}
+{
+  "pod": "loan-api-664b8599dd-8ls7w",
+  "phase": "Running",
+  "image": "loan-api:1.0.0",
+  "conditions": [],
+  "containers": [
+    {
+      "containerID": "containerd://0386282f7ba859b32512c280c5d0600de22f1f1b09696b47a6914030dfbbfda6",
+      "image": "docker.io/library/loan-api:1.0.0",
+      "imageID": "sha256:4462777cbea6b1764adceb60e945113957cf1f3283ff9e902e65110fa15e6756",
+      "lastState": {},
+      "name": "api",
+      "ready": true,
+      "restartCount": 0,
+      "started": true,
+      "state": {
+        "running": {
+          "startedAt": "2026-11-28T13:40:50Z"
+        }
+      }
+    }
+  ]
+}
+{
+  "pod": "loan-api-664b8599dd-lwqmp",
+  "phase": "Running",
+  "image": "loan-api:1.0.0",
+  "conditions": [],
+  "containers": [
+    {
+      "containerID": "containerd://bc44db3b9a001824bb6ae4027ba43c6bcf89794981e7ad803c66d4f425011416",
+      "image": "docker.io/library/loan-api:1.0.0",
+      "imageID": "sha256:4462777cbea6b1764adceb60e945113957cf1f3283ff9e902e65110fa15e6756",
+      "lastState": {},
+      "name": "api",
+      "ready": true,
+      "restartCount": 0,
+      "started": true,
+      "state": {
+        "running": {
+          "startedAt": "2026-11-28T13:39:11Z"
+        }
+      }
+    }
+  ]
+}
+{
+  "pod": "loan-api-84454b865b-gbcs5",
+  "phase": "Pending",
+  "image": "loan-api:9.9.9",
+  "conditions": [
+    {
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-11-28T13:39:38Z",
+      "message": "containers with unready status: [api]",
+      "reason": "ContainersNotReady",
+      "status": "False",
+      "type": "Ready"
+    },
+    {
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-11-28T13:39:38Z",
+      "message": "containers with unready status: [api]",
+      "reason": "ContainersNotReady",
+      "status": "False",
+      "type": "ContainersReady"
+    }
+  ],
+  "containers": [
+    {
+      "image": "loan-api:9.9.9",
+      "imageID": "",
+      "lastState": {},
+      "name": "api",
+      "ready": false,
+      "restartCount": 0,
+      "started": false,
+      "state": {
+        "waiting": {
+          "message": "Back-off pulling image \"loan-api:9.9.9\"",
+          "reason": "ImagePullBackOff"
+        }
+      }
+    }
+  ]
+}
+========== RECENT KUBERNETES EVENTS ==========
+9m3s        Normal    SuccessfulCreate    replicaset/loan-api-664b8599dd   Created pod: loan-api-664b8599dd-5nftk
+9m3s        Warning   Unhealthy           pod/loan-api-6bf796fd6b-9sj7w    Readiness probe failed: Get "http://10.42.0.9:8000/health": dial tcp 10.42.0.9:8000: connect: connection refused
+9m3s        Normal    ScalingReplicaSet   deployment/loan-api              Scaled up replica set loan-api-664b8599dd to 2 from 1
+9m3s        Normal    Created             pod/loan-api-664b8599dd-5nftk    Created container api
+9m3s        Normal    Started             pod/loan-api-664b8599dd-5nftk    Started container api
+9m3s        Normal    SuccessfulDelete    replicaset/loan-api-6bf796fd6b   Deleted pod: loan-api-6bf796fd6b-9sj7w
+9m3s        Normal    Pulled              pod/loan-api-664b8599dd-5nftk    Container image "loan-api:1.0.0" already present on machine
+8m58s       Warning   Unhealthy           pod/loan-api-664b8599dd-5nftk    Readiness probe failed: Get "http://10.42.0.12:8000/health": dial tcp 10.42.0.12:8000: connect: connection refused
+8m53s       Normal    ScalingReplicaSet   deployment/loan-api              Scaled down replica set loan-api-6bf796fd6b to 0 from 1
+8m53s       Normal    Killing             pod/loan-api-6bf796fd6b-pb8qj    Stopping container api
+8m53s       Normal    SuccessfulDelete    replicaset/loan-api-6bf796fd6b   Deleted pod: loan-api-6bf796fd6b-pb8qj
+8m53s       Warning   Unhealthy           pod/loan-api-6bf796fd6b-pb8qj    Readiness probe failed: Get "http://10.42.0.10:8000/health": dial tcp 10.42.0.10:8000: connect: connection refused
+8m46s       Normal    SuccessfulCreate    replicaset/loan-api-84454b865b   Created pod: loan-api-84454b865b-gbcs5
+8m46s       Normal    ScalingReplicaSet   deployment/loan-api              Scaled up replica set loan-api-84454b865b to 1
+7m35s       Normal    SuccessfulCreate    replicaset/loan-api-664b8599dd   Created pod: loan-api-664b8599dd-8ls7w
+7m35s       Normal    ScalingReplicaSet   deployment/loan-api              Scaled up replica set loan-api-664b8599dd to 3 from 2
+7m34s       Normal    Pulled              pod/loan-api-664b8599dd-8ls7w    Container image "loan-api:1.0.0" already present on machine
+7m34s       Normal    Created             pod/loan-api-664b8599dd-8ls7w    Created container api
+7m34s       Normal    Started             pod/loan-api-664b8599dd-8ls7w    Started container api
+7m29s       Warning   Unhealthy           pod/loan-api-664b8599dd-8ls7w    Readiness probe failed: Get "http://10.42.0.14:8000/health": dial tcp 10.42.0.14:8000: connect: connection refused
+7m14s       Warning   Failed              pod/loan-api-84454b865b-gbcs5    Failed to pull image "loan-api:9.9.9": failed to pull and unpack image "docker.io/library/loan-api:9.9.9": failed to resolve reference "docker.io/library/loan-api:9.9.9": pull access denied, repository does not exist or may require authorization: server message: insufficient_scope: authorization failed
+7m14s       Warning   Failed              pod/loan-api-84454b865b-gbcs5    Error: ErrImagePull
+7m14s       Normal    Pulling             pod/loan-api-84454b865b-gbcs5    Pulling image "loan-api:9.9.9"
+7m1s        Warning   Failed              pod/loan-api-84454b865b-gbcs5    Error: ImagePullBackOff
+3m32s       Normal    BackOff             pod/loan-api-84454b865b-gbcs5    Back-off pulling image "loan-api:9.9.9"
+========== AVAILABLE DOCKER IMAGES ==========
+IMAGE            ID             DISK USAGE   CONTENT SIZE   EXTRA
+loan-api:1.0.0   e02d99b5a051        675MB          155MB        
+loan-api:1.1.0   7f7a50602c60        675MB          155MB        
+========== CURRENT CONFIGMAP ==========
+apiVersion: v1
+data:
+  DECISION_THRESHOLD: "0.3"
+kind: ConfigMap
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"v1","data":{"DECISION_THRESHOLD":"0.5"},"kind":"ConfigMap","metadata":{"annotations":{},"name":"loan-api-config","namespace":"ml-serving"}}
+  creationTimestamp: "2026-11-28T13:37:51Z"
+  name: loan-api-config
+  namespace: ml-serving
+  resourceVersion: "928"
+  uid: 8ead98a4-8648-4d94-9df0-44da6fc6fc9d
+========== NODE RESOURCE ALLOCATION ==========
+Allocated resources:
+  (Total limits may be over 100 percent, i.e., overcommitted.)
+  Resource           Requests      Limits
+  --------           --------      ------
+  cpu                600m (30%)    2 (100%)
+  memory             1164Mi (30%)  2218Mi (57%)
+  ephemeral-storage  0 (0%)        0 (0%)
+  hugepages-1Gi      0 (0%)        0 (0%)
+  hugepages-2Mi      0 (0%)        0 (0%)
+Events:
+========== SYSTEM MEMORY ==========
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       2.2Gi       179Mi        14Mi       1.7Gi       1.5Gi
+Swap:          4.0Gi       1.2Gi       2.8Gi
+========== DISK SPACE ==========
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1   29G   18G   11G  62% /
+========== LIVE SERVICE HEALTH ==========
+{"status":"ok","model_version":"1","app_version":"1.0.0"}
+========== PREVIOUS VALIDATION RESULTS ==========
+--- evidence/task6-upgrade-validation.log ---
+Waiting for deployment "loan-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "loan-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "loan-api" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "loan-api" rollout to finish: 1 old replicas are pending termination...
+deployment "loan-api" successfully rolled out
+{
+  "model_version": "1",
+  "threshold": 0.5,
+  "predictions": [
+    {
+      "default_probability": 0.041,
+      "decision": "approve"
+    },
+    {
+      "default_probability": 0.8907,
+      "decision": "reject"
+    }
+  ]
+}
+false
+--- evidence/task6-rollback-validation.log ---
+Waiting for deployment "loan-api" rollout to finish: 1 out of 2 new replicas have been updated...
+error: timed out waiting for the condition
+PASS: Invalid release failed as expected
+NAME                        READY   STATUS             RESTARTS   AGE   IP           NODE                 NOMINATED NODE   READINESS GATES
+loan-api-664b8599dd-5nftk   1/1     Running            0          62s   10.42.0.12   k3d-mlops-server-0   <none>           <none>
+loan-api-664b8599dd-lwqmp   1/1     Running            0          73s   10.42.0.11   k3d-mlops-server-0   <none>           <none>
+loan-api-84454b865b-gbcs5   0/1     ImagePullBackOff   0          45s   10.42.0.13   k3d-mlops-server-0   <none>           <none>
+========== DIAGNOSE FAILED POD ==========
+      Reason:       ImagePullBackOff
+  Normal   BackOff    18s (x2 over 44s)  kubelet            Back-off pulling image "loan-api:9.9.9"
+  Warning  Failed     18s (x2 over 44s)  kubelet            Error: ImagePullBackOff
+  Warning  Failed     4s (x3 over 45s)   kubelet            Failed to pull image "loan-api:9.9.9": failed to pull and unpack image "docker.io/library/loan-api:9.9.9": failed to resolve reference "docker.io/library/loan-api:9.9.9": pull access denied, repository does not exist or may require authorization: server message: insufficient_scope: authorization failed
+  Warning  Failed     4s (x3 over 45s)   kubelet            Error: ErrImagePull
+========== VERIFY SERVICE CONTINUITY ==========
+{
+  "status": "ok",
+  "model_version": "1",
+  "app_version": "1.0.0"
+}
+false
+========== DIAGNOSTIC INSPECTION COMPLETE ==========

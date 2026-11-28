@@ -1,0 +1,17 @@
+========== TEMPORARILY BYPASS PROXY ==========
+========== INSTALL PYTORCH CPU USING UV ==========
+Resolved 9 packages in 318ms
+Downloading torch (185.9MiB)
+ Downloaded torch
+Prepared 1 package in 4.71s
+Installed 1 package in 279ms
+ + torch==2.4.1+cpu
+========== VERIFY PYTORCH ==========
+PyTorch: 2.4.1+cpu
+CUDA available: False
+PASS: CPU-only PyTorch installed
+========== VERIFY DEPENDENCIES ==========
+No broken requirements found.
+========== VERIFY MLFLOW ==========
+OK
+========== PYTORCH INSTALLATION ALL CHECKS PASSED ==========

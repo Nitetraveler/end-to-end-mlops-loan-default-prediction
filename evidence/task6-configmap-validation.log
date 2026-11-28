@@ -1,0 +1,37 @@
+========== VERIFY CONFIGMAP THRESHOLD ==========
+========== RESTART WITH CURRENT CONFIGURATION ==========
+deployment.apps/loan-api restarted
+Waiting for deployment "loan-api" rollout to finish: 0 out of 2 new replicas have been updated...
+Waiting for deployment "loan-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "loan-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "loan-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "loan-api" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "loan-api" rollout to finish: 1 old replicas are pending termination...
+deployment "loan-api" successfully rolled out
+========== VERIFY EVERY REPLICA ==========
+--- loan-api-6465c4796d-d7pbt ---
+{
+  "model_version": "1",
+  "threshold": 0.3,
+  "predictions": [
+    {
+      "default_probability": 0.3099,
+      "decision": "reject"
+    }
+  ]
+}
+PASS: Application threshold is 0.3
+--- loan-api-6465c4796d-rpzmr ---
+{
+  "model_version": "1",
+  "threshold": 0.3,
+  "predictions": [
+    {
+      "default_probability": 0.3099,
+      "decision": "reject"
+    }
+  ]
+}
+PASS: Application threshold is 0.3
+--- loan-api-664b8599dd-5nftk ---
+Error from server (NotFound): pods "loan-api-664b8599dd-5nftk" not found

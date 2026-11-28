@@ -1,0 +1,33 @@
+========== VERIFY DOCKER IMAGE ==========
+IMAGE            ID             DISK USAGE   CONTENT SIZE   EXTRA
+loan-api:1.0.0   e02d99b5a051        675MB          155MB        
+PASS: Non-root image configuration
+{"Test":["CMD-SHELL","python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)\" || exit 1"],"Interval":15000000000,"Timeout":3000000000,"StartPeriod":15000000000,"Retries":3}
+========== START SMOKE TEST ==========
+9bad1352b031df09991dd9adc992f2ae41e42ecda44fa3a28281fea11f3ca9be
+{
+  "status": "ok",
+  "model_version": "1",
+  "app_version": "1.0.0"
+}
+true
+========== VERIFY CONTAINER USER ==========
+uid=10001(appuser) gid=10001(appuser) groups=10001(appuser)
+PASS: Container running as non-root
+========== VERIFY CONTAINER PREDICTIONS ==========
+{
+  "model_version": "1",
+  "threshold": 0.5,
+  "predictions": [
+    {
+      "default_probability": 0.041,
+      "decision": "approve"
+    },
+    {
+      "default_probability": 0.8907,
+      "decision": "reject"
+    }
+  ]
+}
+true
+========== DOCKER SMOKE TEST PASSED ==========

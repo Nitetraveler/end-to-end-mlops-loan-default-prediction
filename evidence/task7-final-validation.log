@@ -1,0 +1,40 @@
+========== VERIFY DRIFT RESULTS ==========
+true
+true
+========== VERIFY ALL DELIVERABLES ==========
+PASS: data/production.dvc
+PASS: src/drift_check.py
+PASS: reports/drift_batch_week01.html
+PASS: reports/drift_batch_week01.json
+PASS: reports/drift_batch_week04.html
+PASS: reports/drift_batch_week04.json
+PASS: reports/ANALYSIS.md
+PASS: evidence/task7-business-impact.json
+========== VERIFY DATA INTEGRITY ==========
+data/production/batch_week01.csv: OK
+data/production/batch_week04.csv: OK
+data/raw/loans.csv: OK
+========== VERIFY MODEL INTEGRITY ==========
+app/model/model.joblib: OK
+app/model/metadata.json: OK
+artifacts/loan_logreg.onnx: OK
+========== VERIFY DVC REMOTE ==========
+Cache and remote 'localremote' are in sync.
+========== VERIFY LIVE KUBERNETES ==========
+NAME       READY   UP-TO-DATE   AVAILABLE   AGE
+loan-api   3/3     3            3           19m
+true
+========== VERIFY MLFLOW ==========
+OK
+========== COMMIT DRIFT CHECK ==========
+[main d1a56a4] Evidently drift check
+ 1 file changed, 54 insertions(+)
+ create mode 100644 src/drift_check.py
+========== SAVE REPORT CHECKSUMS ==========
+========== CHECK SYSTEM RESOURCES ==========
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       2.1Gi       338Mi        14Mi       1.6Gi       1.7Gi
+Swap:          4.0Gi       1.4Gi       2.6Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1   29G   18G   11G  63% /
+========== TASK 7 ALL CHECKS PASSED ==========

@@ -1,0 +1,299 @@
+{
+  "runs": [
+    {
+      "info": {
+        "run_uuid": "de0389f7c505415382c5f726827f5376",
+        "experiment_id": "1",
+        "run_name": "logreg",
+        "user_id": "ubuntu",
+        "status": "FINISHED",
+        "start_time": 1795871896682,
+        "end_time": 1795871904294,
+        "artifact_uri": "mlflow-artifacts:/1/de0389f7c505415382c5f726827f5376/artifacts",
+        "lifecycle_stage": "active",
+        "run_id": "de0389f7c505415382c5f726827f5376"
+      },
+      "data": {
+        "metrics": [
+          {
+            "key": "roc_auc",
+            "value": 0.7427812811151677,
+            "timestamp": 1795871898148,
+            "step": 0
+          },
+          {
+            "key": "accuracy",
+            "value": 0.719,
+            "timestamp": 1795871898148,
+            "step": 0
+          },
+          {
+            "key": "precision",
+            "value": 0.6632653061224489,
+            "timestamp": 1795871898148,
+            "step": 0
+          },
+          {
+            "key": "recall",
+            "value": 0.37681159420289856,
+            "timestamp": 1795871898148,
+            "step": 0
+          },
+          {
+            "key": "f1",
+            "value": 0.4805914972273567,
+            "timestamp": 1795871898148,
+            "step": 0
+          }
+        ],
+        "params": [
+          {
+            "key": "C",
+            "value": "1.0"
+          },
+          {
+            "key": "max_iter",
+            "value": "1000"
+          }
+        ],
+        "tags": [
+          {
+            "key": "mlflow.user",
+            "value": "ubuntu"
+          },
+          {
+            "key": "mlflow.source.name",
+            "value": "src/train.py"
+          },
+          {
+            "key": "mlflow.source.type",
+            "value": "LOCAL"
+          },
+          {
+            "key": "mlflow.source.git.commit",
+            "value": "bc0afa25dae34495a40a80311cd90a8fbffb678f"
+          },
+          {
+            "key": "mlflow.runName",
+            "value": "logreg"
+          },
+          {
+            "key": "model_family",
+            "value": "logreg"
+          },
+          {
+            "key": "data_md5",
+            "value": "d277dbbbe5e84ed2ef059de059a4bce1"
+          },
+          {
+            "key": "train_rows",
+            "value": "4000"
+          },
+          {
+            "key": "mlflow.log-model.history",
+            "value": "[{\"run_id\": \"de0389f7c505415382c5f726827f5376\", \"artifact_path\": \"model\", \"utc_time_created\": \"2026-11-28 13:18:18.536091\", \"model_uuid\": \"f14be9b13be3474a9dfe468ffe5e9078\", \"flavors\": {\"python_function\": {\"model_path\": \"model.pkl\", \"predict_fn\": \"predict\", \"loader_module\": \"mlflow.sklearn\", \"python_version\": \"3.10.22\", \"env\": {\"conda\": \"conda.yaml\", \"virtualenv\": \"python_env.yaml\"}}, \"sklearn\": {\"pickled_model\": \"model.pkl\", \"sklearn_version\": \"1.5.1\", \"serialization_format\": \"cloudpickle\", \"code\": null}}}]"
+          }
+        ]
+      },
+      "inputs": {}
+    },
+    {
+      "info": {
+        "run_uuid": "19a5f91322424beab71177b7f80b44bd",
+        "experiment_id": "1",
+        "run_name": "random_forest",
+        "user_id": "ubuntu",
+        "status": "FINISHED",
+        "start_time": 1795871904354,
+        "end_time": 1795871909874,
+        "artifact_uri": "mlflow-artifacts:/1/19a5f91322424beab71177b7f80b44bd/artifacts",
+        "lifecycle_stage": "active",
+        "run_id": "19a5f91322424beab71177b7f80b44bd"
+      },
+      "data": {
+        "metrics": [
+          {
+            "key": "roc_auc",
+            "value": 0.7373691780064167,
+            "timestamp": 1795871905462,
+            "step": 0
+          },
+          {
+            "key": "accuracy",
+            "value": 0.708,
+            "timestamp": 1795871905462,
+            "step": 0
+          },
+          {
+            "key": "precision",
+            "value": 0.653179190751445,
+            "timestamp": 1795871905462,
+            "step": 0
+          },
+          {
+            "key": "recall",
+            "value": 0.32753623188405795,
+            "timestamp": 1795871905462,
+            "step": 0
+          },
+          {
+            "key": "f1",
+            "value": 0.4362934362934363,
+            "timestamp": 1795871905462,
+            "step": 0
+          }
+        ],
+        "params": [
+          {
+            "key": "n_estimators",
+            "value": "200"
+          },
+          {
+            "key": "max_depth",
+            "value": "8"
+          }
+        ],
+        "tags": [
+          {
+            "key": "mlflow.user",
+            "value": "ubuntu"
+          },
+          {
+            "key": "mlflow.source.name",
+            "value": "src/train.py"
+          },
+          {
+            "key": "mlflow.source.type",
+            "value": "LOCAL"
+          },
+          {
+            "key": "mlflow.source.git.commit",
+            "value": "bc0afa25dae34495a40a80311cd90a8fbffb678f"
+          },
+          {
+            "key": "mlflow.runName",
+            "value": "random_forest"
+          },
+          {
+            "key": "model_family",
+            "value": "random_forest"
+          },
+          {
+            "key": "data_md5",
+            "value": "d277dbbbe5e84ed2ef059de059a4bce1"
+          },
+          {
+            "key": "train_rows",
+            "value": "4000"
+          },
+          {
+            "key": "mlflow.log-model.history",
+            "value": "[{\"run_id\": \"19a5f91322424beab71177b7f80b44bd\", \"artifact_path\": \"model\", \"utc_time_created\": \"2026-11-28 13:18:25.898688\", \"model_uuid\": \"4654b1ac0cdc4e5da2d46cae86e59dfd\", \"flavors\": {\"python_function\": {\"model_path\": \"model.pkl\", \"predict_fn\": \"predict\", \"loader_module\": \"mlflow.sklearn\", \"python_version\": \"3.10.22\", \"env\": {\"conda\": \"conda.yaml\", \"virtualenv\": \"python_env.yaml\"}}, \"sklearn\": {\"pickled_model\": \"model.pkl\", \"sklearn_version\": \"1.5.1\", \"serialization_format\": \"cloudpickle\", \"code\": null}}}]"
+          }
+        ]
+      },
+      "inputs": {}
+    },
+    {
+      "info": {
+        "run_uuid": "c1946938a05d4bf99c2872d4bfea4eae",
+        "experiment_id": "1",
+        "run_name": "xgboost",
+        "user_id": "ubuntu",
+        "status": "FINISHED",
+        "start_time": 1795871909954,
+        "end_time": 1795871913929,
+        "artifact_uri": "mlflow-artifacts:/1/c1946938a05d4bf99c2872d4bfea4eae/artifacts",
+        "lifecycle_stage": "active",
+        "run_id": "c1946938a05d4bf99c2872d4bfea4eae"
+      },
+      "data": {
+        "metrics": [
+          {
+            "key": "roc_auc",
+            "value": 0.7334174134306892,
+            "timestamp": 1795871910295,
+            "step": 0
+          },
+          {
+            "key": "accuracy",
+            "value": 0.706,
+            "timestamp": 1795871910295,
+            "step": 0
+          },
+          {
+            "key": "precision",
+            "value": 0.6123348017621145,
+            "timestamp": 1795871910295,
+            "step": 0
+          },
+          {
+            "key": "recall",
+            "value": 0.4028985507246377,
+            "timestamp": 1795871910295,
+            "step": 0
+          },
+          {
+            "key": "f1",
+            "value": 0.486013986013986,
+            "timestamp": 1795871910295,
+            "step": 0
+          }
+        ],
+        "params": [
+          {
+            "key": "n_estimators",
+            "value": "300"
+          },
+          {
+            "key": "max_depth",
+            "value": "4"
+          },
+          {
+            "key": "learning_rate",
+            "value": "0.05"
+          }
+        ],
+        "tags": [
+          {
+            "key": "mlflow.user",
+            "value": "ubuntu"
+          },
+          {
+            "key": "mlflow.source.name",
+            "value": "src/train.py"
+          },
+          {
+            "key": "mlflow.source.type",
+            "value": "LOCAL"
+          },
+          {
+            "key": "mlflow.source.git.commit",
+            "value": "bc0afa25dae34495a40a80311cd90a8fbffb678f"
+          },
+          {
+            "key": "mlflow.runName",
+            "value": "xgboost"
+          },
+          {
+            "key": "model_family",
+            "value": "xgboost"
+          },
+          {
+            "key": "data_md5",
+            "value": "d277dbbbe5e84ed2ef059de059a4bce1"
+          },
+          {
+            "key": "train_rows",
+            "value": "4000"
+          },
+          {
+            "key": "mlflow.log-model.history",
+            "value": "[{\"run_id\": \"c1946938a05d4bf99c2872d4bfea4eae\", \"artifact_path\": \"model\", \"utc_time_created\": \"2026-11-28 13:18:30.688444\", \"model_uuid\": \"485ec631d72f45adba5f26add6f1b5d4\", \"flavors\": {\"python_function\": {\"model_path\": \"model.pkl\", \"predict_fn\": \"predict\", \"loader_module\": \"mlflow.sklearn\", \"python_version\": \"3.10.22\", \"env\": {\"conda\": \"conda.yaml\", \"virtualenv\": \"python_env.yaml\"}}, \"sklearn\": {\"pickled_model\": \"model.pkl\", \"sklearn_version\": \"1.5.1\", \"serialization_format\": \"cloudpickle\", \"code\": null}}}]"
+          }
+        ]
+      },
+      "inputs": {}
+    }
+  ]
+}

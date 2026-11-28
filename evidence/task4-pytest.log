@@ -1,0 +1,30 @@
+============================= test session starts ==============================
+platform linux -- Python 3.10.22, pytest-8.3.3, pluggy-1.7.0 -- /home/ubuntu/loan-mlops/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/ubuntu/loan-mlops
+plugins: hydra-core-1.3.8, anyio-4.16.0, Faker-40.63.0
+collecting ... collected 9 items
+
+tests/test_api.py::test_health PASSED                                    [ 11%]
+tests/test_api.py::test_predict_single PASSED                            [ 22%]
+tests/test_api.py::test_predict_batch PASSED                             [ 33%]
+tests/test_api.py::test_invalid_input_rejected[credit_score-900] PASSED  [ 44%]
+tests/test_api.py::test_invalid_input_rejected[age-12] PASSED            [ 55%]
+tests/test_api.py::test_invalid_input_rejected[home_ownership-CASTLE] PASSED [ 66%]
+tests/test_api.py::test_invalid_input_rejected[income--1] PASSED         [ 77%]
+tests/test_api.py::test_empty_batch_rejected PASSED                      [ 88%]
+tests/test_api.py::test_metrics_exposed PASSED                           [100%]
+
+=============================== warnings summary ===============================
+.venv/lib/python3.10/site-packages/starlette/testclient.py:40
+  /home/ubuntu/loan-mlops/.venv/lib/python3.10/site-packages/starlette/testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+.venv/lib/python3.10/site-packages/pydantic/_internal/_fields.py:132
+  /home/ubuntu/loan-mlops/.venv/lib/python3.10/site-packages/pydantic/_internal/_fields.py:132: UserWarning: Field "model_version" in PredictionResponse has conflict with protected namespace "model_".
+  
+  You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 9 passed, 2 warnings in 3.05s =========================

@@ -1,0 +1,30 @@
+========== VERIFY CURRENT DEPLOYMENT ==========
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/loan-api   2/2     2            2           79s
+
+NAME                            READY   STATUS    RESTARTS   AGE
+pod/loan-api-6bf796fd6b-9sj7w   1/1     Running   0          79s
+pod/loan-api-6bf796fd6b-pb8qj   1/1     Running   0          79s
+========== CHANGE THRESHOLD TO 0.3 ==========
+configmap/loan-api-config patched
+deployment.apps/loan-api restarted
+Waiting for deployment "loan-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "loan-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "loan-api" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "loan-api" rollout to finish: 1 old replicas are pending termination...
+deployment "loan-api" successfully rolled out
+{
+  "model_version": "1",
+  "threshold": 0.5,
+  "predictions": [
+    {
+      "default_probability": 0.041,
+      "decision": "approve"
+    },
+    {
+      "default_probability": 0.8907,
+      "decision": "reject"
+    }
+  ]
+}
+false

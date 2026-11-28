@@ -1,0 +1,41 @@
+========== INSTALL REMAINING DEPENDENCIES ==========
+Checked 17 packages in 100ms
+
+========== VERIFY ALL 17 PINNED PACKAGES ==========
+PASS: numpy==1.26.4
+PASS: pandas==2.2.2
+PASS: scikit-learn==1.5.1
+PASS: xgboost-cpu==2.1.1
+PASS: joblib==1.4.2
+PASS: mlflow==2.16.2
+PASS: dvc==3.55.2
+PASS: skl2onnx==1.17.0
+PASS: onnx==1.16.2
+PASS: onnxruntime==1.19.2
+PASS: fastapi==0.115.0
+PASS: uvicorn==0.30.6
+PASS: pydantic==2.9.2
+PASS: prometheus-client==0.21.0
+PASS: pytest==8.3.3
+PASS: httpx==0.27.2
+PASS: evidently==0.4.38
+PASS: All 17 official dependencies verified
+
+========== CHECK DEPENDENCY INTEGRITY ==========
+No broken requirements found.
+
+========== VERIFY MLFLOW AND DVC ==========
+mlflow, version 2.16.2
+3.55.2
+
+========== VERIFY CRITICAL IMPORTS ==========
+PASS: All critical imports
+
+========== VERIFY SYSTEM RESOURCES ==========
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       2.0Gi       325Mi        14Mi       1.8Gi       1.8Gi
+Swap:          4.0Gi       1.6Mi       4.0Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1   29G   15G   14G  51% /
+
+========== ENVIRONMENT SETUP PASSED ==========

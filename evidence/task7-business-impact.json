@@ -1,0 +1,18 @@
+{
+  "week01": {
+    "applicants": 2000,
+    "threshold": 0.3,
+    "mean_default_probability": 0.3414926785519299,
+    "rejected": 1079,
+    "approved": 921,
+    "rejection_rate": 0.5395
+  },
+  "week04": {
+    "applicants": 2000,
+    "threshold": 0.3,
+    "mean_default_probability": 0.5163850681989492,
+    "rejected": 1737,
+    "approved": 263,
+    "rejection_rate": 0.8685
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "model_name": "loan-default-classifier",
+  "model_version": "1",
+  "alias": "champion",
+  "run_id": "de0389f7c505415382c5f726827f5376",
+  "model_family": "logreg",
+  "data_md5": "d277dbbbe5e84ed2ef059de059a4bce1",
+  "roc_auc": 0.7428
+}

@@ -1,0 +1,53 @@
+========== VERIFY TRAINING HELPERS ==========
+18:DATA = "data/raw/loans.csv"
+19:NUMERIC = ["age", "income", "loan_amount", "credit_score", "employment_years", "num_open_accounts"]
+20:CATEGORICAL = ["home_ownership"]
+21:TARGET = "default"
+24:def data_md5(dvc_file: str = DATA + ".dvc") -> str:
+29:def build_pipeline(clf) -> Pipeline:
+51:def main():
+========== VERIFY CHALLENGE SCRIPT ==========
+PENDING: Challenge script not yet created
+========== VERIFY TRAINING IMPORTS ==========
+PASS: NUMERIC
+PASS: CATEGORICAL
+PASS: TARGET
+PASS: DATA
+PASS: build_pipeline
+PASS: data_md5
+Pipeline signature: (clf) -> sklearn.pipeline.Pipeline
+Pipeline steps: ['pre', 'clf']
+Data MD5 signature: (dvc_file: str = 'data/raw/loans.csv.dvc') -> str
+========== VERIFY CURRENT CHAMPION ==========
+{
+  "model_version": {
+    "name": "loan-default-classifier",
+    "version": "1",
+    "creation_timestamp": 1795871961247,
+    "last_updated_timestamp": 1795871961314,
+    "current_stage": "None",
+    "description": "Auto-promoted: roc_auc=0.7428",
+    "source": "mlflow-artifacts:/1/de0389f7c505415382c5f726827f5376/artifacts/model",
+    "run_id": "de0389f7c505415382c5f726827f5376",
+    "status": "READY",
+    "tags": [
+      {
+        "key": "validation_status",
+        "value": "approved"
+      }
+    ],
+    "run_link": "",
+    "aliases": [
+      "champion"
+    ]
+  }
+}
+========== VERIFY DATA INTEGRITY ==========
+data/raw/loans.csv: OK
+========== SYSTEM RESOURCES ==========
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       2.0Gi       368Mi        14Mi       1.7Gi       1.7Gi
+Swap:          4.0Gi       1.6Gi       2.4Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1   29G   19G  9.8G  66% /
+========== PRE-TRAINING INSPECTION COMPLETE ==========

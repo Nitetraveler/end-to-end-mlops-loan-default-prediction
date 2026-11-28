@@ -1,0 +1,29 @@
+========== GET EXPERIMENT ID ==========
+Experiment ID: 1
+========== RETRIEVE EXPERIMENT RESULTS ==========
+========== MODEL LEADERBOARD ==========
+Model             ROC AUC  Accuracy  Precision   Recall       F1
+logreg             0.7428    0.7190     0.6633   0.3768   0.4806
+random_forest      0.7374    0.7080     0.6532   0.3275   0.4363
+xgboost            0.7334    0.7060     0.6123   0.4029   0.4860
+
+PASS: All three candidate families trained
+PASS: All runs finished
+PASS: All runs share identical data lineage
+PASS: Training split verified
+Dataset MD5: d277dbbbe5e84ed2ef059de059a4bce1
+Total runs: 3
+Best candidate: logreg
+========== VERIFY MODEL ARTIFACTS ==========
+mlartifacts/1/de0389f7c505415382c5f726827f5376/artifacts/model/MLmodel
+mlartifacts/1/c1946938a05d4bf99c2872d4bfea4eae/artifacts/model/MLmodel
+mlartifacts/1/19a5f91322424beab71177b7f80b44bd/artifacts/model/MLmodel
+Model artifact count: 3
+PASS: Model artifacts preserved
+========== VERIFY SYSTEM RESOURCES ==========
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       2.5Gi       414Mi        13Mi       1.1Gi       1.3Gi
+Swap:          4.0Gi        17Mi       4.0Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1   29G   15G   14G  51% /
+========== TASK 2 ALL CHECKS PASSED ==========

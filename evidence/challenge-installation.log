@@ -1,0 +1,6 @@
+========== INSTALL PYTORCH CPU ==========
+Looking in indexes: https://download.pytorch.org/whl/cpu
+Collecting torch==2.4.1
+  WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ReadTimeoutError("HTTPSConnectionPool(host='download-r2.pytorch.org', port=443): Read timed out. (read timeout=120.0)")': /whl/cpu/torch-2.4.1%2Bcpu-cp310-cp310-linux_x86_64.whl
+  WARNING: Retrying (Retry(total=3, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ReadTimeoutError("HTTPSConnectionPool(host='download-r2.pytorch.org', port=443): Read timed out. (read timeout=120.0)")': /whl/cpu/torch-2.4.1%2Bcpu-cp310-cp310-linux_x86_64.whl
+  WARNING: Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ReadTimeoutError("HTTPSConnectionPool(host='download-r2.pytorch.org', port=443): Read timed out. (read timeout=120.0)")': /whl/cpu/torch-2.4.1%2Bcpu-cp310-cp310-linux_x86_64.whl

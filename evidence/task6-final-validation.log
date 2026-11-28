@@ -1,0 +1,85 @@
+========== VERIFY ROLLBACK COMPLETED ==========
+========== SCALE TO THREE REPLICAS ==========
+deployment.apps/loan-api scaled
+Waiting for deployment "loan-api" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "loan-api" rollout to finish: 2 of 3 updated replicas are available...
+deployment "loan-api" successfully rolled out
+========== VERIFY FINAL DEPLOYMENT ==========
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES           SELECTOR
+deployment.apps/loan-api   3/3     3            3           17m   api          loan-api:1.1.0   app=loan-api
+
+NAME                            READY   STATUS    RESTARTS   AGE     IP           NODE                 NOMINATED NODE   READINESS GATES
+pod/loan-api-6db4c7c759-kq8pq   1/1     Running   0          3m29s   10.42.0.17   k3d-mlops-server-0   <none>           <none>
+pod/loan-api-6db4c7c759-ljwxs   1/1     Running   0          3m19s   10.42.0.18   k3d-mlops-server-0   <none>           <none>
+pod/loan-api-6db4c7c759-qr8t7   1/1     Running   0          10s     10.42.0.20   k3d-mlops-server-0   <none>           <none>
+true
+PASS: Three healthy non-root replicas
+========== VERIFY INGRESS CONVERGENCE ==========
+true
+true
+{
+  "status": "ok",
+  "model_version": "1",
+  "app_version": "1.1.0"
+}
+{
+  "model_version": "1",
+  "threshold": 0.3,
+  "predictions": [
+    {
+      "default_probability": 0.041,
+      "decision": "approve"
+    },
+    {
+      "default_probability": 0.8907,
+      "decision": "reject"
+    }
+  ]
+}
+========== VERIFY ALL THREE REPLICAS ==========
+--- loan-api-6db4c7c759-kq8pq ---
+PASS: UID, health, version, threshold, prediction and metrics
+--- loan-api-6db4c7c759-ljwxs ---
+PASS: UID, health, version, threshold, prediction and metrics
+--- loan-api-6db4c7c759-qr8t7 ---
+PASS: UID, health, version, threshold, prediction and metrics
+========== CAPTURE FINAL EVIDENCE ==========
+NAME                            READY   STATUS    RESTARTS   AGE     IP           NODE                 NOMINATED NODE   READINESS GATES
+pod/loan-api-6db4c7c759-kq8pq   1/1     Running   0          3m33s   10.42.0.17   k3d-mlops-server-0   <none>           <none>
+pod/loan-api-6db4c7c759-ljwxs   1/1     Running   0          3m23s   10.42.0.18   k3d-mlops-server-0   <none>           <none>
+pod/loan-api-6db4c7c759-qr8t7   1/1     Running   0          14s     10.42.0.20   k3d-mlops-server-0   <none>           <none>
+
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES           SELECTOR
+deployment.apps/loan-api   3/3     3            3           17m   api          loan-api:1.1.0   app=loan-api
+
+NAME               TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE   SELECTOR
+service/loan-api   ClusterIP   10.43.168.100   <none>        80/TCP    17m   app=loan-api
+
+NAME                                 CLASS     HOSTS   ADDRESS      PORTS   AGE
+ingress.networking.k8s.io/loan-api   traefik   *       172.18.0.2   80      17m
+deployment.apps/loan-api 
+REVISION  CHANGE-CAUSE
+1         initial release 1.0.0
+3         bad release 9.9.9
+4         initial release 1.0.0
+5         initial release 1.0.0
+7         bad release 9.9.9
+8         upgrade to 1.1.0
+
+========== VERIFY MLFLOW ==========
+OK
+========== VERIFY MODEL INTEGRITY ==========
+app/model/model.joblib: OK
+app/model/metadata.json: OK
+artifacts/loan_logreg.onnx: OK
+========== COMMIT KUBERNETES MANIFESTS ==========
+[main 0df332a] Kubernetes manifests
+ 1 file changed, 81 insertions(+)
+ create mode 100644 k8s/loan-api.yaml
+========== SYSTEM RESOURCES ==========
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       2.1Gi       435Mi        14Mi       1.5Gi       1.7Gi
+Swap:          4.0Gi       1.4Gi       2.6Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1   29G   18G   11G  63% /
+========== TASK 6 ALL CHECKS PASSED ==========

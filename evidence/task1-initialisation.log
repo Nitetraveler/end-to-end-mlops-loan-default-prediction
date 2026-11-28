@@ -1,0 +1,7 @@
+========== INITIALISE GIT ==========
+Initialized empty Git repository in /home/ubuntu/loan-mlops/.git/
+
+========== INITIALISE DVC ==========
+ERROR: unexpected error - cannot import name '_DIR_MARK' from 'pathspec.patterns.gitwildmatch' (/home/ubuntu/loan-mlops/.venv/lib/python3.10/site-packages/pathspec/patterns/gitwildmatch.py)
+
+Having any troubles? Hit us up at https://dvc.org/support, we are always happy to help!

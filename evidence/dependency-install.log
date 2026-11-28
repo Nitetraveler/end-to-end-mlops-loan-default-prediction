@@ -1,0 +1,82 @@
+========== VERIFY PYTHON ==========
+Python 3.10.22
+
+========== PIN PIP VERSION ==========
+Resolved 1 package in 129ms
+Downloading pip (1.7MiB)
+ Downloaded pip
+Prepared 1 package in 202ms
+Uninstalled 1 package in 14ms
+Installed 1 package in 10ms
+ - pip==26.3
+ + pip==24.2
+
+========== INSTALL ALL 17 DEPENDENCIES ==========
+Resolved 200 packages in 4.21s
+   Building antlr4-python3-runtime==4.9.3
+      Built antlr4-python3-runtime==4.9.3
+Downloading pygments (1.2MiB)
+ Downloaded pygments
+Downloading databricks-sdk (1.3MiB)
+ Downloaded databricks-sdk
+Downloading dulwich (1.5MiB)
+ Downloaded dulwich
+Downloading kiwisolver (1.6MiB)
+ Downloaded kiwisolver
+Downloading nltk (1.6MiB)
+Downloading networkx (1.6MiB)
+ Downloaded networkx
+ Downloaded nltk
+Downloading aiohttp (1.8MiB)
+ Downloaded aiohttp
+Downloading pydantic-core (2.0MiB)
+ Downloaded pydantic-core
+Downloading faker (2.0MiB)
+ Downloaded faker
+Downloading sqlalchemy (3.2MiB)
+Downloading evidently (3.3MiB)
+ Downloaded sqlalchemy
+ Downloaded evidently
+Downloading uvloop (3.7MiB)
+ Downloaded uvloop
+Downloading xgboost-cpu (4.3MiB)
+ Downloaded xgboost-cpu
+Downloading cryptography (4.6MiB)
+ Downloaded cryptography
+Downloading fonttools (5.0MiB)
+ Downloaded fonttools
+Downloading pygit2 (5.2MiB)
+Downloading mlflow-skinny (5.3MiB)
+ Downloaded pygit2
+ Downloaded mlflow-skinny
+Downloading sympy (6.0MiB)
+ Downloaded sympy
+Downloading pillow (6.6MiB)
+ Downloaded pillow
+Downloading matplotlib (8.4MiB)
+ Downloaded matplotlib
+Downloading plotly (9.3MiB)
+ Downloaded plotly
+Downloading statsmodels (11.5MiB)
+ Downloaded statsmodels
+Downloading pandas (12.4MiB)
+Downloading onnxruntime (12.6MiB)
+ Downloaded onnxruntime
+ Downloaded pandas
+Downloading onnx (15.2MiB)
+ Downloaded onnx
+Downloading scikit-learn (12.7MiB)
+ Downloaded scikit-learn
+Downloading numpy (17.4MiB)
+ Downloaded numpy
+Downloading mlflow (25.4MiB)
+ Downloaded mlflow
+error: Failed to download `pyarrow==17.0.0`
+  cause: Request failed after 3 retries in 128.1s
+  cause: Failed to fetch:
+         https://files.pythonhosted.org/packages/ee/fb/c1b47f0ada36d856a352da261a44d7344d8f22e2f7db3945f8c3b81be5dd/pyarrow-17.0.0-cp310-cp310-manylinux_2_28_x86_64.whl
+  cause: error sending request for url
+         (https://files.pythonhosted.org/packages/ee/fb/c1b47f0ada36d856a352da261a44d7344d8f22e2f7db3945f8c3b81be5dd/pyarrow-17.0.0-cp310-cp310-manylinux_2_28_x86_64.whl)
+  cause: operation timed out
+
+hint: `pyarrow` (v17.0.0) was included because `mlflow` (v2.16.2) depends on `pyarrow`

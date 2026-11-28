@@ -1,0 +1,10 @@
+Resolved 200 packages in 186ms
+error: Failed to download `pyarrow==17.0.0`
+  cause: Request failed after 3 retries in 125.4s
+  cause: Failed to fetch:
+         https://files.pythonhosted.org/packages/ee/fb/c1b47f0ada36d856a352da261a44d7344d8f22e2f7db3945f8c3b81be5dd/pyarrow-17.0.0-cp310-cp310-manylinux_2_28_x86_64.whl
+  cause: error sending request for url
+         (https://files.pythonhosted.org/packages/ee/fb/c1b47f0ada36d856a352da261a44d7344d8f22e2f7db3945f8c3b81be5dd/pyarrow-17.0.0-cp310-cp310-manylinux_2_28_x86_64.whl)
+  cause: operation timed out
+
+hint: `pyarrow` (v17.0.0) was included because `mlflow` (v2.16.2) depends on `pyarrow`

@@ -1,0 +1,46 @@
+========== VERIFY EVIDENTLY ==========
+0.4.38
+========== GENERATE CONTROL BATCH ==========
+wrote 2000 rows to data/production/batch_week01.csv
+========== GENERATE DRIFTED BATCH ==========
+wrote 2000 rows to data/production/batch_week04.csv
+========== VERIFY PRODUCTION DATA ==========
+PASS: Week 01: (2000, 7)
+           age     income  loan_amount  credit_score  employment_years  num_open_accounts
+count  2000.00    2000.00      2000.00       2000.00           2000.00            2000.00
+mean     45.39   53146.22     17445.09        679.03              6.08               4.06
+std      14.07   22605.90     11984.65         59.76              5.92               1.99
+min      21.00   11334.06      1001.00        468.00              0.00               0.00
+25%      33.00   36814.65      8261.46        639.00              1.80               3.00
+50%      45.00   48387.62     15058.68        680.00              4.40               4.00
+75%      58.00   64684.61     23415.00        720.00              8.50               5.00
+max      69.00  172690.36     83270.01        850.00             40.00              12.00
+PASS: Week 04: (2000, 7)
+           age     income  loan_amount  credit_score  employment_years  num_open_accounts
+count  2000.00    2000.00      2000.00       2000.00           2000.00            2000.00
+mean     31.38   39797.54     13154.90        630.34              2.94               3.97
+std       7.39   17123.63      8671.54         59.32              2.94               2.02
+min      19.00   10620.49       672.63        430.00              0.00               0.00
+25%      25.00   27527.75      6698.30        591.00              0.90               3.00
+50%      31.00   36532.11     11435.38        630.00              2.00               4.00
+75%      38.00   48495.86     17675.81        670.25              4.10               5.00
+max      44.00  156289.79     70140.78        832.00             23.80              15.00
+========== VERSION DATA WITH DVC ==========
+
+To track the changes with git, run:
+
+	git add data/production.dvc data/.gitignore
+
+To enable auto staging, run:
+
+	dvc config core.autostage true
+[main 40981a2] Add production inference batches
+ 2 files changed, 7 insertions(+)
+ create mode 100644 data/.gitignore
+ create mode 100644 data/production.dvc
+3 files pushed
+Cache and remote 'localremote' are in sync.
+========== SAVE DATA CHECKSUMS ==========
+cc771c8012b185a8536ef82b714dc8bdd1bd15be0e35cfe44f7ab87e9e4cc69a  data/production/batch_week01.csv
+b91c7c26bb5f3a0ba317e759821c33ab333c9f7a911a6f34e045d1a8dd41feea  data/production/batch_week04.csv
+========== PRODUCTION DATA VALIDATION PASSED ==========

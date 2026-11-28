@@ -1,0 +1,73 @@
+========== VERIFY PROXY BYPASS ==========
+169.254.169.254,cloudwatch.us-east-1.amazonaws.com,ec2.us-east-1.amazonaws.com,logs.us-east-1.amazonaws.com,sts.amazonaws.com,s3.amazonaws.com,s3.us-east-1.amazonaws.com,al-nafi-lab-screenshots.s3.amazonaws.com,al-nafi-lab-screenshots.s3.us-east-1.amazonaws.com,localhost,127.0.0.1,0.0.0.0
+NAME                 STATUS   ROLES                  AGE     VERSION
+k3d-mlops-server-0   Ready    control-plane,master   9m36s   v1.30.4+k3s1
+========== VERIFY EXISTING MANIFEST ==========
+-rw-rw-r-- 1 ubuntu docker 1.8K Nov 28 13:29 k8s/loan-api.yaml
+========== VERIFY PRODUCTION IMAGE ==========
+sha256:e02d99b5a0514a5b1544b3d8815eb4242edf8198a9cbdf2b1d7c1aa24ff7da29
+========== IMPORT IMAGE INTO EXISTING CLUSTER ==========
+[36mINFO[0m[0000] Importing image(s) into cluster 'mlops'      
+[36mINFO[0m[0000] Starting new tools node...                   
+[36mINFO[0m[0000] Starting node 'k3d-mlops-tools'              
+[36mINFO[0m[0000] Saving 1 image(s) from runtime...            
+[36mINFO[0m[0006] Importing images into nodes...               
+[36mINFO[0m[0006] Importing images from tarball '/k3d/images/k3d-mlops-images-20261128133740.tar' into node 'k3d-mlops-server-0'... 
+[36mINFO[0m[0009] Removing the tarball(s) from image volume... 
+[36mINFO[0m[0010] Removing k3d-tools node...                   
+[36mINFO[0m[0010] Successfully imported image(s)               
+[36mINFO[0m[0010] Successfully imported 1 image(s) into 1 cluster(s) 
+========== APPLY KUBERNETES MANIFEST ==========
+namespace/ml-serving created
+configmap/loan-api-config created
+deployment.apps/loan-api created
+service/loan-api created
+ingress.networking.k8s.io/loan-api created
+deployment.apps/loan-api annotated
+========== WAIT FOR DEPLOYMENT ==========
+Waiting for deployment "loan-api" rollout to finish: 0 of 2 updated replicas are available...
+Waiting for deployment "loan-api" rollout to finish: 1 of 2 updated replicas are available...
+deployment "loan-api" successfully rolled out
+========== VERIFY DEPLOYMENT ==========
+NAME                            READY   STATUS    RESTARTS   AGE   IP           NODE                 NOMINATED NODE   READINESS GATES
+pod/loan-api-6bf796fd6b-9sj7w   1/1     Running   0          10s   10.42.0.9    k3d-mlops-server-0   <none>           <none>
+pod/loan-api-6bf796fd6b-pb8qj   1/1     Running   0          10s   10.42.0.10   k3d-mlops-server-0   <none>           <none>
+
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES           SELECTOR
+deployment.apps/loan-api   2/2     2            2           10s   api          loan-api:1.0.0   app=loan-api
+
+NAME               TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE   SELECTOR
+service/loan-api   ClusterIP   10.43.168.100   <none>        80/TCP    10s   app=loan-api
+
+NAME                                 CLASS     HOSTS   ADDRESS      PORTS   AGE
+ingress.networking.k8s.io/loan-api   traefik   *       172.18.0.2   80      10s
+========== VERIFY TRAEFIK ==========
+deployment "traefik" successfully rolled out
+========== WAIT FOR INGRESS ==========
+{
+  "status": "ok",
+  "model_version": "1",
+  "app_version": "1.0.0"
+}
+true
+========== VERIFY PREDICTIONS ==========
+{
+  "model_version": "1",
+  "threshold": 0.5,
+  "predictions": [
+    {
+      "default_probability": 0.041,
+      "decision": "approve"
+    },
+    {
+      "default_probability": 0.8907,
+      "decision": "reject"
+    }
+  ]
+}
+true
+========== CHECK SYSTEM RESOURCES ==========
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       2.0Gi       237Mi        14Mi       1.8Gi       1.7Gi
+Swap:          4.0Gi       1.2Gi       2.8Gi
+========== KUBERNETES RECOVERY PASSED ==========

@@ -1,0 +1,55 @@
+========== CURRENT DEPENDENCY VERSIONS ==========
+Name: dvc
+Version: 3.55.2
+Summary: Git for data scientists - manage your code and data together
+Home-page: 
+Author: 
+Author-email: Dmitry Petrov <dmitry@dvc.org>
+License: Apache License 2.0
+Location: /home/ubuntu/loan-mlops/.venv/lib/python3.10/site-packages
+Requires: attrs, celery, colorama, configobj, distro, dpath, dulwich, dvc-data, dvc-http, dvc-objects, dvc-render, dvc-studio-client, dvc-task, flatten-dict, flufl.lock, fsspec, funcy, grandalf, gto, hydra-core, iterative-telemetry, kombu, networkx, omegaconf, packaging, pathspec, platformdirs, psutil, pydot, pygtrie, pyparsing, requests, rich, ruamel.yaml, scmrepo, shortuuid, shtab, tabulate, tomlkit, tqdm, voluptuous, zc.lockfile
+Required-by: 
+---
+Name: dvc-data
+Version: 3.16.12
+Summary: DVC's data management subsystem
+Home-page: 
+Author: 
+Author-email: Iterative <support@dvc.org>
+License: 
+Location: /home/ubuntu/loan-mlops/.venv/lib/python3.10/site-packages
+Requires: attrs, dictdiffer, diskcache, dvc-objects, fsspec, funcy, orjson, pygtrie, sqltrie, tqdm
+Required-by: dvc
+---
+Name: pathspec
+Version: 1.1.1
+Summary: Utility library for gitignore style pattern matching of file paths.
+Home-page: 
+Author: 
+Author-email: "Caleb P. Burns" <cpburnz@gmail.com>
+License: 
+Location: /home/ubuntu/loan-mlops/.venv/lib/python3.10/site-packages
+Requires: 
+Required-by: dvc, scmrepo
+
+========== FIX PATHSPEC COMPATIBILITY ==========
+Resolved 1 package in 75ms
+Prepared 1 package in 14ms
+Uninstalled 1 package in 1ms
+Installed 1 package in 1ms
+ - pathspec==1.1.1
+ + pathspec==0.12.1
+
+========== VERIFY DEPENDENCY INTEGRITY ==========
+No broken requirements found.
+
+========== VERIFY PATHSPEC ==========
+PASS: pathspec 0.12.1
+PASS: Required DVC import available
+
+========== VERIFY DVC VERSION ==========
+3.55.2
+
+========== RECORD COMPATIBILITY CONSTRAINT ==========
+
+========== DVC COMPATIBILITY FIX PASSED ==========

@@ -1,0 +1,9 @@
+deployment.apps/loan-api 
+REVISION  CHANGE-CAUSE
+1         initial release 1.0.0
+3         bad release 9.9.9
+4         initial release 1.0.0
+5         initial release 1.0.0
+7         bad release 9.9.9
+8         upgrade to 1.1.0
+

@@ -1,0 +1,42 @@
+========== WEEK 01 CONTROL BATCH ==========
+{
+  "batch": "batch_week01",
+  "dataset_drift": false,
+  "drifted_columns": [],
+  "share_drifted": 0.0,
+  "mean_pred_default_ref": 0.344,
+  "mean_pred_default_cur": 0.341
+}
+ACTION: no retraining needed
+Week 01 exit code: 0
+true
+PASS: Control batch has no dataset drift
+========== WEEK 04 CAMPAIGN BATCH ==========
+{
+  "batch": "batch_week04",
+  "dataset_drift": true,
+  "drifted_columns": [
+    "age",
+    "credit_score",
+    "employment_years",
+    "income",
+    "loan_amount"
+  ],
+  "share_drifted": 0.714,
+  "mean_pred_default_ref": 0.344,
+  "mean_pred_default_cur": 0.516
+}
+ACTION: RETRAIN RECOMMENDED - collect labels for the new population
+Week 04 exit code: 1
+true
+PASS: Campaign batch drift detected
+========== VERIFY GENERATED REPORTS ==========
+total 6.0M
+-rw-rw-r-- 1 ubuntu docker 3.0M Nov 28 13:56 drift_batch_week01.html
+-rw-rw-r-- 1 ubuntu docker  172 Nov 28 13:56 drift_batch_week01.json
+-rw-rw-r-- 1 ubuntu docker 3.0M Nov 28 13:56 drift_batch_week04.html
+-rw-rw-r-- 1 ubuntu docker  263 Nov 28 13:56 drift_batch_week04.json
+========== DRIFT SUMMARY ==========
+batch_week01 drift=false
+batch_week04 drift=true
+========== DRIFT DETECTION ALL CHECKS PASSED ==========

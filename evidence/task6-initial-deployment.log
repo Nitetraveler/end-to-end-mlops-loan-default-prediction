@@ -1,0 +1,1 @@
+error: error validating "k8s/loan-api.yaml": error validating data: failed to download openapi: Get "https://0.0.0.0:39277/openapi/v2?timeout=32s": tls: failed to verify certificate: x509: certificate signed by unknown authority; if you choose to ignore these errors, turn validation off with --validate=false

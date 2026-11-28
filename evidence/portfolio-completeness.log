@@ -1,0 +1,123 @@
+========== VERIFY PORTFOLIO GRAPHICS ==========
+total 284K
+-rw-rw-r-- 1 ubuntu docker 43K Nov 28 14:11 01-model-comparison.png
+-rw-rw-r-- 1 ubuntu docker 52K Nov 28 14:11 02-pytorch-training-loss.png
+-rw-rw-r-- 1 ubuntu docker 54K Nov 28 14:11 03-promotion-decision.png
+-rw-rw-r-- 1 ubuntu docker 38K Nov 28 14:11 04-production-drift.png
+-rw-rw-r-- 1 ubuntu docker 47K Nov 28 14:11 05-business-impact.png
+-rw-rw-r-- 1 ubuntu docker 44K Nov 28 14:11 06-validation-scorecard.png
+PASS: Six graphics present
+========== VERIFY PRESERVED DELIVERABLES ==========
+portfolio/datasets/batch_week01.csv
+portfolio/datasets/batch_week04.csv
+portfolio/datasets/loans.csv
+portfolio/graphics/01-model-comparison.png
+portfolio/graphics/02-pytorch-training-loss.png
+portfolio/graphics/03-promotion-decision.png
+portfolio/graphics/04-production-drift.png
+portfolio/graphics/05-business-impact.png
+portfolio/graphics/06-validation-scorecard.png
+portfolio/mlflow-registry.sqlite
+portfolio/mlflow/1/19a5f91322424beab71177b7f80b44bd/artifacts/model/MLmodel
+portfolio/mlflow/1/19a5f91322424beab71177b7f80b44bd/artifacts/model/conda.yaml
+portfolio/mlflow/1/19a5f91322424beab71177b7f80b44bd/artifacts/model/input_example.json
+portfolio/mlflow/1/19a5f91322424beab71177b7f80b44bd/artifacts/model/model.pkl
+portfolio/mlflow/1/19a5f91322424beab71177b7f80b44bd/artifacts/model/python_env.yaml
+portfolio/mlflow/1/19a5f91322424beab71177b7f80b44bd/artifacts/model/requirements.txt
+portfolio/mlflow/1/19a5f91322424beab71177b7f80b44bd/artifacts/model/serving_input_example.json
+portfolio/mlflow/1/69e7272fba8043998ce956bbd7fe61f3/artifacts/model/MLmodel
+portfolio/mlflow/1/69e7272fba8043998ce956bbd7fe61f3/artifacts/model/conda.yaml
+portfolio/mlflow/1/69e7272fba8043998ce956bbd7fe61f3/artifacts/model/data/model.pth
+portfolio/mlflow/1/69e7272fba8043998ce956bbd7fe61f3/artifacts/model/data/pickle_module_info.txt
+portfolio/mlflow/1/69e7272fba8043998ce956bbd7fe61f3/artifacts/model/python_env.yaml
+portfolio/mlflow/1/69e7272fba8043998ce956bbd7fe61f3/artifacts/model/requirements.txt
+portfolio/mlflow/1/69e7272fba8043998ce956bbd7fe61f3/artifacts/preprocessing/preprocessor.joblib
+portfolio/mlflow/1/c1946938a05d4bf99c2872d4bfea4eae/artifacts/model/MLmodel
+portfolio/mlflow/1/c1946938a05d4bf99c2872d4bfea4eae/artifacts/model/conda.yaml
+portfolio/mlflow/1/c1946938a05d4bf99c2872d4bfea4eae/artifacts/model/input_example.json
+portfolio/mlflow/1/c1946938a05d4bf99c2872d4bfea4eae/artifacts/model/model.pkl
+portfolio/mlflow/1/c1946938a05d4bf99c2872d4bfea4eae/artifacts/model/python_env.yaml
+portfolio/mlflow/1/c1946938a05d4bf99c2872d4bfea4eae/artifacts/model/requirements.txt
+portfolio/mlflow/1/c1946938a05d4bf99c2872d4bfea4eae/artifacts/model/serving_input_example.json
+portfolio/mlflow/1/de0389f7c505415382c5f726827f5376/artifacts/model/MLmodel
+portfolio/mlflow/1/de0389f7c505415382c5f726827f5376/artifacts/model/conda.yaml
+portfolio/mlflow/1/de0389f7c505415382c5f726827f5376/artifacts/model/input_example.json
+portfolio/mlflow/1/de0389f7c505415382c5f726827f5376/artifacts/model/model.pkl
+portfolio/mlflow/1/de0389f7c505415382c5f726827f5376/artifacts/model/python_env.yaml
+portfolio/mlflow/1/de0389f7c505415382c5f726827f5376/artifacts/model/requirements.txt
+portfolio/mlflow/1/de0389f7c505415382c5f726827f5376/artifacts/model/serving_input_example.json
+portfolio/mlflow/1/de0389f7c505415382c5f726827f5376/artifacts/onnx/loan_logreg.onnx
+portfolio/models/loan_logreg.onnx
+portfolio/models/metadata.json
+portfolio/models/model.joblib
+portfolio/reports/ANALYSIS.md
+portfolio/reports/drift_batch_week01.html
+portfolio/reports/drift_batch_week01.json
+portfolio/reports/drift_batch_week04.html
+portfolio/reports/drift_batch_week04.json
+========== VERIFY DRIFT RESULTS ==========
+{
+  "batch": "batch_week01",
+  "dataset_drift": false,
+  "drifted_columns": [],
+  "share_drifted": 0.0,
+  "mean_pred_default_ref": 0.344,
+  "mean_pred_default_cur": 0.341
+}
+{
+  "batch": "batch_week04",
+  "dataset_drift": true,
+  "drifted_columns": [
+    "age",
+    "credit_score",
+    "employment_years",
+    "income",
+    "loan_amount"
+  ],
+  "share_drifted": 0.714,
+  "mean_pred_default_ref": 0.344,
+  "mean_pred_default_cur": 0.516
+}
+========== VERIFY BUSINESS IMPACT ==========
+{
+  "week01": {
+    "applicants": 2000,
+    "threshold": 0.3,
+    "mean_default_probability": 0.3414926785519299,
+    "rejected": 1079,
+    "approved": 921,
+    "rejection_rate": 0.5395
+  },
+  "week04": {
+    "applicants": 2000,
+    "threshold": 0.3,
+    "mean_default_probability": 0.5163850681989492,
+    "rejected": 1737,
+    "approved": 263,
+    "rejection_rate": 0.8685
+  }
+}
+========== VERIFY MODEL METADATA ==========
+{
+  "model_name": "loan-default-classifier",
+  "model_version": "1",
+  "alias": "champion",
+  "run_id": "de0389f7c505415382c5f726827f5376",
+  "model_family": "logreg",
+  "data_md5": "d277dbbbe5e84ed2ef059de059a4bce1",
+  "roc_auc": 0.7428
+}
+========== EXCLUDE RUNTIME FILES ==========
+.mlflow.pid
+========== VERIFY VALIDATION EVIDENCE ==========
+[PASS] week01 no drift
+[PASS] week04 drift detected
+[PASS] HTML reports saved
+
+Passed: 18  Failed: 0
+ 3 files changed, 358 insertions(+)
+ create mode 100644 docs/CHALLENGE.md
+ create mode 100644 requirements-challenge.txt
+ create mode 100644 src/train_torch.py
+========== CHALLENGE ALL CHECKS PASSED ==========
+========== PORTFOLIO COMPLETENESS PASSED ==========

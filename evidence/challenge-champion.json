@@ -1,0 +1,23 @@
+{
+  "model_version": {
+    "name": "loan-default-classifier",
+    "version": "1",
+    "creation_timestamp": 1795871961247,
+    "last_updated_timestamp": 1795871961314,
+    "current_stage": "None",
+    "description": "Auto-promoted: roc_auc=0.7428",
+    "source": "mlflow-artifacts:/1/de0389f7c505415382c5f726827f5376/artifacts/model",
+    "run_id": "de0389f7c505415382c5f726827f5376",
+    "status": "READY",
+    "tags": [
+      {
+        "key": "validation_status",
+        "value": "approved"
+      }
+    ],
+    "run_link": "",
+    "aliases": [
+      "champion"
+    ]
+  }
+}

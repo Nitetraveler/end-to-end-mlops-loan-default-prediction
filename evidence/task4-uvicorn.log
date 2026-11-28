@@ -1,0 +1,17 @@
+/home/ubuntu/loan-mlops/.venv/lib/python3.10/site-packages/pydantic/_internal/_fields.py:132: UserWarning: Field "model_version" in PredictionResponse has conflict with protected namespace "model_".
+
+You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
+  warnings.warn(
+INFO:     Started server process [74753]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:53438 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53454 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53460 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53468 - "POST /predict HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:53480 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [74753]

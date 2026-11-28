@@ -1,0 +1,38 @@
+========== VERIFY PREREQUISITES ==========
+k3d version v5.7.4
+k3s version v1.30.4-k3s1 (default)
+Client Version: v1.30.4
+Kustomize Version: v5.0.4-0.20230601165947-6ce0bf390ce3
+sha256:e02d99b5a0514a5b1544b3d8815eb4242edf8198a9cbdf2b1d7c1aa24ff7da29
+========== CREATE K3D CLUSTER ==========
+[36mINFO[0m[0000] portmapping '8080:80' targets the loadbalancer: defaulting to [servers:*:proxy agents:*:proxy] 
+[36mINFO[0m[0000] Prep: Network                                
+[36mINFO[0m[0000] Created network 'k3d-mlops'                  
+[36mINFO[0m[0000] Created image volume k3d-mlops-images        
+[36mINFO[0m[0000] Starting new tools node...                   
+[36mINFO[0m[0000] Pulling image 'ghcr.io/k3d-io/k3d-tools:5.7.4' 
+[36mINFO[0m[0001] Creating node 'k3d-mlops-server-0'           
+[36mINFO[0m[0001] Starting node 'k3d-mlops-tools'              
+[36mINFO[0m[0001] Pulling image 'docker.io/rancher/k3s:v1.30.4-k3s1' 
+[36mINFO[0m[0004] Creating LoadBalancer 'k3d-mlops-serverlb'   
+[36mINFO[0m[0005] Pulling image 'ghcr.io/k3d-io/k3d-proxy:5.7.4' 
+[36mINFO[0m[0007] Using the k3d-tools node to gather environment information 
+[36mINFO[0m[0007] HostIP: using network gateway 172.18.0.1 address 
+[36mINFO[0m[0007] Starting cluster 'mlops'                     
+[36mINFO[0m[0007] Starting servers...                          
+[36mINFO[0m[0007] Starting node 'k3d-mlops-server-0'           
+[36mINFO[0m[0013] All agents already running.                  
+[36mINFO[0m[0013] Starting helpers...                          
+[36mINFO[0m[0013] Starting node 'k3d-mlops-serverlb'           
+[36mINFO[0m[0020] Injecting records for hostAliases (incl. host.k3d.internal) and for 2 network members into CoreDNS configmap... 
+[36mINFO[0m[0022] Cluster 'mlops' created successfully!        
+[36mINFO[0m[0022] You can now use it like this:                
+kubectl cluster-info
+========== VERIFY CLUSTER ==========
+k3d-mlops
+E1128 13:28:12.901452   84611 memcache.go:265] couldn't get current server API group list: Get "https://0.0.0.0:39277/api?timeout=32s": tls: failed to verify certificate: x509: certificate signed by unknown authority
+E1128 13:28:12.922323   84611 memcache.go:265] couldn't get current server API group list: Get "https://0.0.0.0:39277/api?timeout=32s": tls: failed to verify certificate: x509: certificate signed by unknown authority
+E1128 13:28:12.934091   84611 memcache.go:265] couldn't get current server API group list: Get "https://0.0.0.0:39277/api?timeout=32s": tls: failed to verify certificate: x509: certificate signed by unknown authority
+E1128 13:28:12.947191   84611 memcache.go:265] couldn't get current server API group list: Get "https://0.0.0.0:39277/api?timeout=32s": tls: failed to verify certificate: x509: certificate signed by unknown authority
+E1128 13:28:12.960830   84611 memcache.go:265] couldn't get current server API group list: Get "https://0.0.0.0:39277/api?timeout=32s": tls: failed to verify certificate: x509: certificate signed by unknown authority
+Unable to connect to the server: tls: failed to verify certificate: x509: certificate signed by unknown authority

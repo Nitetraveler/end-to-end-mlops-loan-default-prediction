@@ -1,0 +1,24 @@
+========== DEPLOY INVALID IMAGE ==========
+deployment.apps/loan-api image updated
+deployment.apps/loan-api annotated
+========== EXPECTED ROLLOUT FAILURE ==========
+Waiting for deployment "loan-api" rollout to finish: 1 out of 2 new replicas have been updated...
+error: timed out waiting for the condition
+PASS: Invalid release failed as expected
+NAME                        READY   STATUS             RESTARTS   AGE   IP           NODE                 NOMINATED NODE   READINESS GATES
+loan-api-664b8599dd-5nftk   1/1     Running            0          62s   10.42.0.12   k3d-mlops-server-0   <none>           <none>
+loan-api-664b8599dd-lwqmp   1/1     Running            0          73s   10.42.0.11   k3d-mlops-server-0   <none>           <none>
+loan-api-84454b865b-gbcs5   0/1     ImagePullBackOff   0          45s   10.42.0.13   k3d-mlops-server-0   <none>           <none>
+========== DIAGNOSE FAILED POD ==========
+      Reason:       ImagePullBackOff
+  Normal   BackOff    18s (x2 over 44s)  kubelet            Back-off pulling image "loan-api:9.9.9"
+  Warning  Failed     18s (x2 over 44s)  kubelet            Error: ImagePullBackOff
+  Warning  Failed     4s (x3 over 45s)   kubelet            Failed to pull image "loan-api:9.9.9": failed to pull and unpack image "docker.io/library/loan-api:9.9.9": failed to resolve reference "docker.io/library/loan-api:9.9.9": pull access denied, repository does not exist or may require authorization: server message: insufficient_scope: authorization failed
+  Warning  Failed     4s (x3 over 45s)   kubelet            Error: ErrImagePull
+========== VERIFY SERVICE CONTINUITY ==========
+{
+  "status": "ok",
+  "model_version": "1",
+  "app_version": "1.0.0"
+}
+false

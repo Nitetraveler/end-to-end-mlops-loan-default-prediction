@@ -1,0 +1,23 @@
+{
+  "model_version": {
+    "name": "loan-default-classifier",
+    "version": "2",
+    "creation_timestamp": 1795874862181,
+    "last_updated_timestamp": 1795874862181,
+    "current_stage": "None",
+    "description": "",
+    "source": "mlflow-artifacts:/1/69e7272fba8043998ce956bbd7fe61f3/artifacts/model",
+    "run_id": "69e7272fba8043998ce956bbd7fe61f3",
+    "status": "READY",
+    "tags": [
+      {
+        "key": "validation_status",
+        "value": "challenger"
+      }
+    ],
+    "run_link": "",
+    "aliases": [
+      "challenger"
+    ]
+  }
+}

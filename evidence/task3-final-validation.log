@@ -1,0 +1,32 @@
+========== VERIFY REQUIRED ARTIFACTS ==========
+-rw-rw-r-- 1 ubuntu docker 1.4K Nov 28 13:20 artifacts/loan_logreg.onnx
+
+app/model/:
+total 8.0K
+-rw-rw-r-- 1 ubuntu docker  239 Nov 28 13:19 metadata.json
+-rw-rw-r-- 1 ubuntu docker 3.9K Nov 28 13:19 model.joblib
+========== VERIFY REGISTRY AND PREDICTIONS ==========
+PASS: Champion registry version: 1
+PASS: Champion family: logreg
+PASS: Validation status approved
+PASS: Model data lineage verified
+PASS: Joblib predictions: [0.286087 0.132157]
+PASS: ONNX model structure valid
+PASS: ONNX parity: 1.507775870268624e-07
+PASS: ONNX artifact logged to MLflow
+Champion ROC AUC: 0.7428
+========== RECORD ARTIFACT CHECKSUMS ==========
+cda2b03b58a65d8ba4b71602a778265b505029d5cf49b34df6b532cd320f8287  app/model/model.joblib
+b19a4e70dd863aa3bc22ee832bf3791b3bcb2d42f5ed9c65e99bfb1e72e551c8  app/model/metadata.json
+b3f41f8c1b3922df1a3e1380400746066279ba049b7548cd3247b28981e1bf9e  artifacts/loan_logreg.onnx
+========== COMMIT TASK 3 SOURCE CODE ==========
+[main b772e3f] Registry promotion, joblib export and ONNX conversion
+ 3 files changed, 95 insertions(+)
+ create mode 100644 src/export_model.py
+ create mode 100644 src/onnx_export.py
+ create mode 100644 src/register.py
+========== VERIFY GIT HISTORY ==========
+b772e3f Registry promotion, joblib export and ONNX conversion
+bc0afa2 Add MLflow training script
+7fe8dab Initialise MLOps project and version loan dataset with DVC
+========== TASK 3 ALL CHECKS PASSED ==========

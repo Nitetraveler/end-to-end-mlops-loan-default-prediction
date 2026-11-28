@@ -1,0 +1,47 @@
+========== VERIFY MONITORING EVIDENCE ==========
+PASS: All 50 predictions accounted for
+PASS: P95 inference latency: 9.609 ms
+========== STOP COMPOSE STACK ==========
+ Container loan-mlops-prometheus-1 Stopping 
+ Container loan-mlops-prometheus-1 Stopped 
+ Container loan-mlops-prometheus-1 Removing 
+ Container loan-mlops-prometheus-1 Removed 
+ Container loan-mlops-api-1 Stopping 
+ Container loan-mlops-api-1 Stopped 
+ Container loan-mlops-api-1 Removing 
+ Container loan-mlops-api-1 Removed 
+ Network loan-mlops_default Removing 
+ Network loan-mlops_default Removed 
+========== VERIFY COMPOSE STOPPED ==========
+PASS: No Compose services running
+========== VERIFY PRODUCTION IMAGE ==========
+10001 ["CMD-SHELL","python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)\" || exit 1"]
+PASS: Production image preserved
+========== VERIFY COMPOSE CONFIGURATION ==========
+PASS: Compose configuration valid
+========== VERIFY MODEL INTEGRITY ==========
+app/model/model.joblib: OK
+app/model/metadata.json: OK
+artifacts/loan_logreg.onnx: OK
+========== VERIFY MLFLOW ==========
+OK
+========== COMMIT TASK 5 ==========
+[main f3fee21] Container image and compose stack with Prometheus
+ 5 files changed, 69 insertions(+)
+ create mode 100644 .dockerignore
+ create mode 100644 Dockerfile
+ create mode 100644 compose.yaml
+ create mode 100644 monitoring/prometheus.yml
+ create mode 100644 requirements-serve.txt
+========== CHECK SYSTEM RESOURCES ==========
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       2.1Gi       279Mi        13Mi       1.7Gi       1.7Gi
+Swap:          4.0Gi       531Mi       3.5Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1   29G   16G   13G  56% /
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          3         0         1.061GB   1.061GB (99%)
+Containers      0         0         0B        0B
+Local Volumes   1         0         52.77kB   52.77kB (100%)
+Build Cache     12        0         674.7MB   57.34kB
+========== TASK 5 ALL CHECKS PASSED ==========

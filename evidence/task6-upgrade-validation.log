@@ -1,0 +1,48 @@
+========== VERIFY EXISTING VERSION 1.1.0 ==========
+APP_VERSION=1.1.0
+========== IMPORT VERSION 1.1.0 ==========
+[36mINFO[0m[0000] Importing image(s) into cluster 'mlops'      
+[36mINFO[0m[0000] Starting new tools node...                   
+[36mINFO[0m[0000] Starting node 'k3d-mlops-tools'              
+[36mINFO[0m[0000] Saving 1 image(s) from runtime...            
+[36mINFO[0m[0007] Importing images into nodes...               
+[36mINFO[0m[0007] Importing images from tarball '/k3d/images/k3d-mlops-images-20261128135246.tar' into node 'k3d-mlops-server-0'... 
+[36mINFO[0m[0010] Removing the tarball(s) from image volume... 
+[36mINFO[0m[0011] Removing k3d-tools node...                   
+[36mINFO[0m[0011] Successfully imported image(s)               
+[36mINFO[0m[0011] Successfully imported 1 image(s) into 1 cluster(s) 
+========== UPGRADE DEPLOYMENT ==========
+deployment.apps/loan-api annotated
+deployment "loan-api" successfully rolled out
+========== VERIFY REPLICAS ==========
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES           SELECTOR
+deployment.apps/loan-api   2/2     2            2           15m   api          loan-api:1.1.0   app=loan-api
+
+NAME                            READY   STATUS    RESTARTS   AGE   IP           NODE                 NOMINATED NODE   READINESS GATES
+pod/loan-api-6db4c7c759-kq8pq   1/1     Running   0          73s   10.42.0.17   k3d-mlops-server-0   <none>           <none>
+pod/loan-api-6db4c7c759-ljwxs   1/1     Running   0          63s   10.42.0.18   k3d-mlops-server-0   <none>           <none>
+true
+========== WAIT FOR INGRESS CONVERGENCE ==========
+{
+  "status": "ok",
+  "model_version": "1",
+  "app_version": "1.1.0"
+}
+true
+========== VERIFY PREDICTIONS ==========
+{
+  "model_version": "1",
+  "threshold": 0.3,
+  "predictions": [
+    {
+      "default_probability": 0.041,
+      "decision": "approve"
+    },
+    {
+      "default_probability": 0.8907,
+      "decision": "reject"
+    }
+  ]
+}
+true
+========== ROLLING UPGRADE ALL CHECKS PASSED ==========

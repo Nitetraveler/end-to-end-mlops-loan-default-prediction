@@ -1,0 +1,45 @@
+========== START DEVELOPMENT API ==========
+API PID: 74753
+========== WAIT FOR API READINESS ==========
+{
+  "status": "ok",
+  "model_version": "1",
+  "app_version": "dev"
+}
+true
+PASS: Health endpoint
+========== TEST BATCH PREDICTION ==========
+{
+  "model_version": "1",
+  "threshold": 0.5,
+  "predictions": [
+    {
+      "default_probability": 0.041,
+      "decision": "approve"
+    },
+    {
+      "default_probability": 0.8907,
+      "decision": "reject"
+    }
+  ]
+}
+true
+PASS: Batch prediction and expected decisions
+========== VERIFY INVALID INPUT ==========
+HTTP status: 422
+{
+  "loc": [
+    "body",
+    "applications",
+    0,
+    "credit_score"
+  ],
+  "msg": "Input should be less than or equal to 850"
+}
+PASS: Invalid input rejected
+========== VERIFY PROMETHEUS METRICS ==========
+loan_predictions_total{outcome="repay"} 1.0
+loan_predictions_total{outcome="default"} 1.0
+loan_prediction_latency_seconds_count 1.0
+PASS: Prediction counters and latency histogram
+========== LIVE API ALL CHECKS PASSED ==========

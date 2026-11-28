@@ -1,0 +1,1 @@
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{"outcome":"repay"},"value":[1795872411.244,"25"]},{"metric":{"outcome":"default"},"value":[1795872411.244,"25"]}]}}

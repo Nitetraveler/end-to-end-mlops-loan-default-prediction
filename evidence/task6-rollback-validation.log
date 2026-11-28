@@ -1,0 +1,64 @@
+========== VERIFY HEALTHY BASELINE ==========
+true
+Healthy revision: 6
+========== DEPLOY DELIBERATELY INVALID IMAGE ==========
+deployment.apps/loan-api image updated
+deployment.apps/loan-api annotated
+========== EXPECTED ROLLOUT FAILURE ==========
+Waiting for deployment "loan-api" rollout to finish: 1 out of 2 new replicas have been updated...
+error: timed out waiting for the condition
+PASS: Invalid release failed as expected
+========== DIAGNOSE FAILED POD ==========
+NAME                        READY   STATUS             RESTARTS   AGE     IP           NODE                 NOMINATED NODE   READINESS GATES
+loan-api-6689786648-vfckn   0/1     ImagePullBackOff   0          45s     10.42.0.19   k3d-mlops-server-0   <none>           <none>
+loan-api-6db4c7c759-kq8pq   1/1     Running            0          3m14s   10.42.0.17   k3d-mlops-server-0   <none>           <none>
+loan-api-6db4c7c759-ljwxs   1/1     Running            0          3m4s    10.42.0.18   k3d-mlops-server-0   <none>           <none>
+      Reason:       ImagePullBackOff
+  Warning  Failed     18s (x2 over 44s)  kubelet            Error: ImagePullBackOff
+  Warning  Failed     3s (x3 over 45s)   kubelet            Failed to pull image "loan-api:9.9.9": failed to pull and unpack image "docker.io/library/loan-api:9.9.9": failed to resolve reference "docker.io/library/loan-api:9.9.9": pull access denied, repository does not exist or may require authorization: server message: insufficient_scope: authorization failed
+  Warning  Failed     3s (x3 over 45s)   kubelet            Error: ErrImagePull
+========== VERIFY SERVICE CONTINUITY ==========
+{
+  "status": "ok",
+  "model_version": "1",
+  "app_version": "1.1.0"
+}
+true
+{
+  "model_version": "1",
+  "threshold": 0.3,
+  "predictions": [
+    {
+      "default_probability": 0.041,
+      "decision": "approve"
+    },
+    {
+      "default_probability": 0.8907,
+      "decision": "reject"
+    }
+  ]
+}
+true
+PASS: Service remains operational during failed rollout
+========== CAPTURE ROLLOUT HISTORY ==========
+deployment.apps/loan-api 
+REVISION  CHANGE-CAUSE
+1         initial release 1.0.0
+3         bad release 9.9.9
+4         initial release 1.0.0
+5         initial release 1.0.0
+6         upgrade to 1.1.0
+7         bad release 9.9.9
+
+========== ROLLBACK TO VERIFIED HEALTHY REVISION ==========
+deployment.apps/loan-api rolled back
+Waiting for deployment "loan-api" rollout to finish: 1 old replicas are pending termination...
+deployment "loan-api" successfully rolled out
+========== VERIFY RESTORED IMAGE ==========
+{
+  "status": "ok",
+  "model_version": "1",
+  "app_version": "1.1.0"
+}
+true
+========== FAILURE AND ROLLBACK ALL CHECKS PASSED ==========

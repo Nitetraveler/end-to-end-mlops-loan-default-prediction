@@ -1,0 +1,46 @@
+========== VERIFY PROMETHEUS TARGET ==========
+true
+PASS: Prometheus target UP
+========== GENERATE 25 BATCH REQUESTS ==========
+Request 1/25: PASS
+Request 2/25: PASS
+Request 3/25: PASS
+Request 4/25: PASS
+Request 5/25: PASS
+Request 6/25: PASS
+Request 7/25: PASS
+Request 8/25: PASS
+Request 9/25: PASS
+Request 10/25: PASS
+Request 11/25: PASS
+Request 12/25: PASS
+Request 13/25: PASS
+Request 14/25: PASS
+Request 15/25: PASS
+Request 16/25: PASS
+Request 17/25: PASS
+Request 18/25: PASS
+Request 19/25: PASS
+Request 20/25: PASS
+Request 21/25: PASS
+Request 22/25: PASS
+Request 23/25: PASS
+Request 24/25: PASS
+Request 25/25: PASS
+PASS: 25 requests and 50 predictions
+========== WAIT FOR PROMETHEUS SCRAPE ==========
+========== QUERY PREDICTION COUNTERS ==========
+repay 25
+default 25
+true
+PASS: Both prediction counters verified
+========== QUERY P95 INFERENCE LATENCY ==========
+0.009609375
+========== CAPTURE RAW METRICS ==========
+loan_predictions_total{outcome="repay"} 25.0
+loan_predictions_total{outcome="default"} 25.0
+loan_prediction_latency_seconds_count 25.0
+NAME                      IMAGE                     COMMAND                  SERVICE      CREATED          STATUS                    PORTS
+loan-mlops-api-1          loan-api:1.0.0            "uvicorn app.main:ap…"   api          58 seconds ago   Up 57 seconds (healthy)   0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
+loan-mlops-prometheus-1   prom/prometheus:v2.54.1   "/bin/prometheus --c…"   prometheus   58 seconds ago   Up 57 seconds             0.0.0.0:9090->9090/tcp, [::]:9090->9090/tcp
+========== MONITORING VALIDATION PASSED ==========

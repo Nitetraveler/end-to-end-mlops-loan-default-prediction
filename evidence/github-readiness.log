@@ -1,0 +1,29 @@
+========== GIT AUTHOR ==========
+Tariq Hussain
+========== GIT HISTORY ==========
+429ce3a Complete PyTorch challenger and promotion policy
+d1a56a4 Evidently drift check
+40981a2 Add production inference batches
+0df332a Kubernetes manifests
+f3fee21 Container image and compose stack with Prometheus
+6646564 FastAPI inference service with tests
+b772e3f Registry promotion, joblib export and ONNX conversion
+bc0afa2 Add MLflow training script
+7fe8dab Initialise MLOps project and version loan dataset with DVC
+========== GIT WORKING TREE ==========
+?? .mlflow.pid
+?? evidence/
+?? portfolio/
+?? scripts/
+?? validate.sh
+========== GITHUB REMOTE CONFIGURATION ==========
+========== GITHUB CLI ==========
+GitHub CLI not installed
+========== PORTFOLIO INVENTORY ==========
+47
+12M	portfolio
+416K	evidence
+========== DISK SPACE ==========
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1   29G   19G  9.8G  66% /
+========== GITHUB READINESS INSPECTION COMPLETE ==========

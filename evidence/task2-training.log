@@ -1,0 +1,29 @@
+========== VERIFY MLFLOW HEALTH ==========
+OK
+========== VERIFY TRAINING DATA ==========
+data/raw/loans.csv: OK
+========== TRAIN ALL THREE MODELS ==========
+2026/11/28 13:18:15 INFO mlflow.tracking.fluent: Experiment with name 'loan-default' does not exist. Creating a new experiment.
+/home/ubuntu/loan-mlops/.venv/lib/python3.10/site-packages/mlflow/types/utils.py:407: UserWarning: Hint: Inferred schema contains integer column(s). Integer columns in Python cannot represent missing values. If your input data contains missing values at inference time, it will be encoded as floats and will cause a schema enforcement error. The best way to avoid this problem is to infer the model schema based on a realistic data sample (training dataset) that includes missing values. Alternatively, you can declare integer columns as doubles (float64) whenever these columns may have missing values. See `Handling Integers With Missing Values <https://www.mlflow.org/docs/latest/models.html#handling-integers-with-missing-values>`_ for more details.
+  warnings.warn(
+Downloading artifacts:   0%|          | 0/7 [00:00<?, ?it/s]Downloading artifacts:  14%|█▍        | 1/7 [00:00<00:00, 38.71it/s]Downloading artifacts:  29%|██▊       | 2/7 [00:00<00:00, 58.81it/s]Downloading artifacts:  43%|████▎     | 3/7 [00:00<00:00, 77.00it/s]Downloading artifacts:  57%|█████▋    | 4/7 [00:00<00:00, 97.63it/s]Downloading artifacts:  71%|███████▏  | 5/7 [00:00<00:00, 94.09it/s]Downloading artifacts:  86%|████████▌ | 6/7 [00:00<00:00, 105.36it/s]Downloading artifacts: 100%|██████████| 7/7 [00:00<00:00, 110.09it/s]Downloading artifacts: 100%|██████████| 7/7 [00:00<00:00, 109.63it/s]
+logreg         run=de0389f7 roc_auc=0.7428 accuracy=0.7190 precision=0.6633 recall=0.3768 f1=0.4806
+2026/11/28 13:18:24 INFO mlflow.tracking._tracking_service.client: 🏃 View run logreg at: http://127.0.0.1:5000/#/experiments/1/runs/de0389f7c505415382c5f726827f5376.
+2026/11/28 13:18:24 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/1.
+/home/ubuntu/loan-mlops/.venv/lib/python3.10/site-packages/mlflow/types/utils.py:407: UserWarning: Hint: Inferred schema contains integer column(s). Integer columns in Python cannot represent missing values. If your input data contains missing values at inference time, it will be encoded as floats and will cause a schema enforcement error. The best way to avoid this problem is to infer the model schema based on a realistic data sample (training dataset) that includes missing values. Alternatively, you can declare integer columns as doubles (float64) whenever these columns may have missing values. See `Handling Integers With Missing Values <https://www.mlflow.org/docs/latest/models.html#handling-integers-with-missing-values>`_ for more details.
+  warnings.warn(
+Downloading artifacts:   0%|          | 0/7 [00:00<?, ?it/s]Downloading artifacts:  14%|█▍        | 1/7 [00:00<00:00, 37.06it/s]Downloading artifacts:  29%|██▊       | 2/7 [00:00<00:00, 29.12it/s]Downloading artifacts:  43%|████▎     | 3/7 [00:00<00:00, 34.83it/s]Downloading artifacts:  57%|█████▋    | 4/7 [00:00<00:00, 12.07it/s]Downloading artifacts:  57%|█████▋    | 4/7 [00:00<00:00, 12.07it/s]Downloading artifacts:  71%|███████▏  | 5/7 [00:00<00:00, 12.07it/s]Downloading artifacts:  86%|████████▌ | 6/7 [00:00<00:00, 10.94it/s]Downloading artifacts:  86%|████████▌ | 6/7 [00:00<00:00, 10.94it/s]Downloading artifacts: 100%|██████████| 7/7 [00:00<00:00, 10.94it/s]Downloading artifacts: 100%|██████████| 7/7 [00:00<00:00,  7.08it/s]
+random_forest  run=19a5f913 roc_auc=0.7374 accuracy=0.7080 precision=0.6532 recall=0.3275 f1=0.4363
+2026/11/28 13:18:29 INFO mlflow.tracking._tracking_service.client: 🏃 View run random_forest at: http://127.0.0.1:5000/#/experiments/1/runs/19a5f91322424beab71177b7f80b44bd.
+2026/11/28 13:18:29 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/1.
+/home/ubuntu/loan-mlops/.venv/lib/python3.10/site-packages/mlflow/types/utils.py:407: UserWarning: Hint: Inferred schema contains integer column(s). Integer columns in Python cannot represent missing values. If your input data contains missing values at inference time, it will be encoded as floats and will cause a schema enforcement error. The best way to avoid this problem is to infer the model schema based on a realistic data sample (training dataset) that includes missing values. Alternatively, you can declare integer columns as doubles (float64) whenever these columns may have missing values. See `Handling Integers With Missing Values <https://www.mlflow.org/docs/latest/models.html#handling-integers-with-missing-values>`_ for more details.
+  warnings.warn(
+Downloading artifacts:   0%|          | 0/7 [00:00<?, ?it/s]Downloading artifacts:  14%|█▍        | 1/7 [00:00<00:00, 17.49it/s]Downloading artifacts:  29%|██▊       | 2/7 [00:00<00:00, 26.52it/s]Downloading artifacts:  43%|████▎     | 3/7 [00:00<00:00, 31.29it/s]Downloading artifacts:  57%|█████▋    | 4/7 [00:00<00:00, 22.69it/s]Downloading artifacts:  57%|█████▋    | 4/7 [00:00<00:00, 22.69it/s]Downloading artifacts:  71%|███████▏  | 5/7 [00:00<00:00, 22.69it/s]Downloading artifacts:  86%|████████▌ | 6/7 [00:00<00:00, 22.69it/s]Downloading artifacts: 100%|██████████| 7/7 [00:00<00:00, 22.69it/s]Downloading artifacts: 100%|██████████| 7/7 [00:00<00:00, 34.48it/s]
+xgboost        run=c1946938 roc_auc=0.7334 accuracy=0.7060 precision=0.6123 recall=0.4029 f1=0.4860
+2026/11/28 13:18:33 INFO mlflow.tracking._tracking_service.client: 🏃 View run xgboost at: http://127.0.0.1:5000/#/experiments/1/runs/c1946938a05d4bf99c2872d4bfea4eae.
+2026/11/28 13:18:33 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://127.0.0.1:5000/#/experiments/1.
+
+real	0m23.476s
+user	0m14.625s
+sys	0m1.772s
+========== TRAINING COMPLETED ==========

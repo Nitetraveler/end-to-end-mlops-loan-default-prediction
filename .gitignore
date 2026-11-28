@@ -8,3 +8,5 @@ reports/
 app/model/*.joblib
 app/model/*.json
 artifacts/
+
+.mlflow.pid

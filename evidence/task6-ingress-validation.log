@@ -1,0 +1,6 @@
+========== WAIT FOR TRAEFIK ==========
+E1128 13:34:13.329444   95235 memcache.go:265] couldn't get current server API group list: Get "https://0.0.0.0:39277/api?timeout=32s": tls: failed to verify certificate: x509: certificate signed by unknown authority
+E1128 13:34:13.342236   95235 memcache.go:265] couldn't get current server API group list: Get "https://0.0.0.0:39277/api?timeout=32s": tls: failed to verify certificate: x509: certificate signed by unknown authority
+E1128 13:34:13.355861   95235 memcache.go:265] couldn't get current server API group list: Get "https://0.0.0.0:39277/api?timeout=32s": tls: failed to verify certificate: x509: certificate signed by unknown authority
+E1128 13:34:13.368388   95235 memcache.go:265] couldn't get current server API group list: Get "https://0.0.0.0:39277/api?timeout=32s": tls: failed to verify certificate: x509: certificate signed by unknown authority
+Unable to connect to the server: tls: failed to verify certificate: x509: certificate signed by unknown authority

@@ -1,0 +1,10 @@
+========== VERIFY EXISTING PROJECT ==========
+## No commits yet on main
+?? .dvc/
+?? .dvcignore
+?? .gitignore
+?? constraints.txt
+?? evidence/
+?? requirements.txt
+?? src/
+fatal: your current branch 'main' does not have any commits yet
