@@ -1,0 +1,14 @@
+{
+  "batch": "batch_week04",
+  "dataset_drift": true,
+  "drifted_columns": [
+    "age",
+    "credit_score",
+    "employment_years",
+    "income",
+    "loan_amount"
+  ],
+  "share_drifted": 0.714,
+  "mean_pred_default_ref": 0.344,
+  "mean_pred_default_cur": 0.516
+}

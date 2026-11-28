@@ -1,0 +1,39 @@
+========== OFFICIAL VALIDATION ==========
+== Task 1: data versioning
+[PASS] loans.csv.dvc tracked in git
+[PASS] DVC cache and remote in sync
+== Task 2: experiment tracking
+[PASS] MLflow server healthy
+[PASS] >=3 runs in loan-default
+== Task 3: registry and artifacts
+[PASS] champion alias exists
+[PASS] joblib model + metadata exported
+[PASS] ONNX model present
+== Task 4: API and tests
+[PASS] pytest suite passes
+== Task 5: container
+[PASS] image loan-api:1.0.0 exists
+[PASS] image runs as non-root
+[PASS] compose file valid
+== Task 6: Kubernetes
+[PASS] deployment fully ready
+[PASS] running image is 1.1.0
+[PASS] ingress /health returns 1.1.0
+[PASS] ingress /predict works
+== Task 7: drift
+[PASS] week01 no drift
+[PASS] week04 drift detected
+[PASS] HTML reports saved
+
+Passed: 18  Failed: 0
+========== CHALLENGE VALIDATION ==========
+true
+========== VERIFY MODEL INTEGRITY ==========
+app/model/model.joblib: OK
+app/model/metadata.json: OK
+artifacts/loan_logreg.onnx: OK
+========== VERIFY DATA INTEGRITY ==========
+data/raw/loans.csv: OK
+data/production/batch_week01.csv: OK
+data/production/batch_week04.csv: OK
+========== VERIFY PORTFOLIO ==========

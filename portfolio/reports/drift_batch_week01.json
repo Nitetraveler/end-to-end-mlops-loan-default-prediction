@@ -1,0 +1,8 @@
+{
+  "batch": "batch_week01",
+  "dataset_drift": false,
+  "drifted_columns": [],
+  "share_drifted": 0.0,
+  "mean_pred_default_ref": 0.344,
+  "mean_pred_default_cur": 0.341
+}

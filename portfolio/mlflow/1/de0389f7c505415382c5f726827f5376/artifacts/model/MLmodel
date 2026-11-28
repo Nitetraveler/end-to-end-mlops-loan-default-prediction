@@ -1,0 +1,35 @@
+artifact_path: model
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.10.22
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.5.1
+mlflow_version: 2.16.2
+model_size_bytes: 3537
+model_uuid: f14be9b13be3474a9dfe468ffe5e9078
+run_id: de0389f7c505415382c5f726827f5376
+saved_input_example_info:
+  artifact_path: input_example.json
+  pandas_orient: split
+  serving_input_path: serving_input_example.json
+  type: dataframe
+signature:
+  inputs: '[{"type": "long", "name": "age", "required": true}, {"type": "double",
+    "name": "income", "required": true}, {"type": "double", "name": "loan_amount",
+    "required": true}, {"type": "long", "name": "credit_score", "required": true},
+    {"type": "double", "name": "employment_years", "required": true}, {"type": "long",
+    "name": "num_open_accounts", "required": true}, {"type": "string", "name": "home_ownership",
+    "required": true}]'
+  outputs: '[{"type": "tensor", "tensor-spec": {"dtype": "float64", "shape": [-1,
+    2]}}]'
+  params: null
+utc_time_created: '2026-11-28 13:18:18.536091'

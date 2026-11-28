@@ -37,3 +37,8 @@ data/raw/loans.csv: OK
 data/production/batch_week01.csv: OK
 data/production/batch_week04.csv: OK
 ========== VERIFY PORTFOLIO ==========
+========== VERIFY CHAMPION ==========
+true
+========== VERIFY CHALLENGER ==========
+true
+========== ALL MAIN LAB AND CHALLENGE CHECKS PASSED ==========
